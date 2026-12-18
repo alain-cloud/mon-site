@@ -20,6 +20,13 @@ for (const lang of langs) test(lang + ' — static page, links, CV and profile s
   assert.ok(page.includes('href="' + cv + '"'))
   assert.equal((await readFile('dist' + cv)).toString('ascii',0,5),'%PDF-')
   const profile = JSON.parse(page.match(/id="profile">(.+?)<\/script>/)[1])
+  const [role, savings, certs, languages] = profile.topics
+  assert.ok(searchProfile(profile,role).includes(profile.jobs[0].company))
+  assert.match(searchProfile(profile,savings), /950/)
+  assert.ok(searchProfile(profile,certs).includes(profile.certs[0]))
+  assert.equal(searchProfile(profile,languages),profile.languageText)
+  assert.equal(searchProfile(profile,'xyzzy'),profile.noMatch)
+  assert.equal(searchProfile(profile,'Contact'),profile.emailAddress)
   assert.match(searchProfile(profile,'SQL'),/950/)
   assert.ok(page.split('id="profile"')[0].includes(profile.intro))
   assert.ok(page.includes(encodeURIComponent(url)))

@@ -327,3 +327,8 @@ button { font: inherit; }
   .nav-links a { padding-block:8px }
   html { scroll-padding-top:12px }
 }
+.assistant-topics, .assistant-links { display:flex; flex-wrap:wrap; gap:7px; margin-block:12px }
+.assistant-topics button { cursor:pointer; padding:7px 10px; font-size:12px; color:#164b82; background:#f0f6fc; border:1px solid #c5d8ed; border-radius:16px }
+.assistant-topics button:hover { background:#daeafa }
+.assistant-links { justify-content:space-between; margin-bottom:0; color:#164b82; font-size:12px }
+.assistant-panel .assistant-answer { font-size:13px; line-height:1.55; max-height:28dvh; overflow:auto }

@@ -21,7 +21,7 @@ Les logos d’entreprises et d’organismes de certification sont stockés local
 
 ## Assistant recruteur
 
-L’interface du portfolio envoie `{ language, question, profile }` en POST JSON à l’URL indiquée par `VITE_RECRUITER_ASSISTANT_ENDPOINT`. Le service doit répondre avec `{ "answer": "..." }`. Cette URL est publique dans le site; une clé d’IA ne doit jamais être mise dans les variables `VITE_*` ni dans le navigateur. Le service côté serveur doit conserver la clé privée et limiter les requêtes. Sans endpoint configuré, l’interface indique qu’elle attend sa connexion.
+Les questions restent dans la mémoire de l’onglet. Les règles de src/search.js sélectionnent des extraits du portfolio selon le thème et la rareté des mots recherchés. Les suggestions et messages sont traduits dans src/profile.js. Aucun modèle génératif ni service distant ne traite les questions.
 
 ## Photo
 

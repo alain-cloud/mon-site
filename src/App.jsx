@@ -13,7 +13,10 @@ export default function App({ language, t }) {
   const [assistantOpen, setAssistantOpen] = useState(false)
   const [question, setQuestion] = useState('')
   const [assistantAnswer, setAssistantAnswer] = useState('')
-  const [assistantBusy, setAssistantBusy] = useState(false)
+  const askAssistant = text => {
+    setQuestion(text)
+    setAssistantAnswer(searchProfile(t, text))
+  }
   const [linkCopied, setLinkCopied] = useState(false)
   const [activeSection, setActiveSection] = useState('about')
   const copyPortfolioLink = async () => {
@@ -23,25 +26,6 @@ export default function App({ language, t }) {
       window.setTimeout(() => setLinkCopied(false), 2200)
     } catch (error) { console.error('Unable to copy portfolio link', error) }
   }
-  const askAssistant = async (event) => {
-    event.preventDefault()
-    const endpoint = import.meta.env.VITE_RECRUITER_ASSISTANT_ENDPOINT
-    if (!endpoint) {
-      setAssistantAnswer(searchProfile(t, question))
-      return
-    }
-    setAssistantBusy(true); setAssistantAnswer('')
-    try {
-      const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ language, question, profile: t }) })
-      if (!response.ok) throw new Error('Assistant request failed')
-      const result = await response.json()
-      const answer = typeof result.answer === 'string' ? result.answer.slice(0, 2000) : ''
-      setAssistantAnswer(answer || searchProfile(t, question))
-    } catch {
-      setAssistantAnswer(searchProfile(t, question))
-    } finally { setAssistantBusy(false) }
-  }
-
   useEffect(() => {
     let frame = 0
     const updateActiveSection = () => {
@@ -184,8 +168,29 @@ export default function App({ language, t }) {
       </section>
       <footer className="footer section-wrap"><span>{t.footer}</span><a href="#top">{t.backTop}</a></footer>
       <aside className="recruiter-assistant" onKeyDown={e => { if (e.key === "Escape") { setAssistantOpen(false); e.currentTarget.querySelector(".assistant-launcher").focus() } }}>
-        {assistantOpen && <div className="assistant-panel" role="dialog" aria-modal="false" aria-labelledby="assistant-title"><div className="assistant-heading"><strong id="assistant-title">{t.assistantTitle}</strong><button type="button" onClick={() => setAssistantOpen(false)} aria-label={t.assistantClose}>×</button></div><p>{t.assistantPrompt}</p><form onSubmit={askAssistant}><input aria-label={t.assistantPlaceholder} autoFocus value={question} onChange={(event) => setQuestion(event.target.value)} placeholder={t.assistantPlaceholder} required maxLength={500} /><button type="submit" disabled={assistantBusy}>{assistantBusy ? '…' : t.assistantSend}</button></form>{assistantAnswer && <p className="assistant-answer" role="status">{assistantAnswer}</p>}</div>}
-        <button type="button" className="assistant-launcher" aria-expanded={assistantOpen} onClick={() => setAssistantOpen(!assistantOpen)}>{import.meta.env.VITE_RECRUITER_ASSISTANT_ENDPOINT ? t.assistantLauncher : t.assistantTitle}</button>
+        {assistantOpen && <div className="assistant-panel" role="dialog" aria-modal="false" aria-labelledby="assistant-title">
+          <div className="assistant-heading">
+            <strong id="assistant-title">{t.assistantTitle}</strong>
+            <button type="button" onClick={() => setAssistantOpen(false)} aria-label={t.assistantClose}>×</button>
+          </div>
+          <p>{t.assistantPrompt}</p>
+          <div className="assistant-topics">
+            {t.topics.map(topic => <button key={topic} type="button" onClick={() => askAssistant(topic)}>{topic}</button>)}
+          </div>
+          <form onSubmit={event => { event.preventDefault(); askAssistant(question) }}>
+            <input aria-label={t.assistantPlaceholder} autoFocus value={question}
+              onChange={event => { setQuestion(event.target.value); setAssistantAnswer('') }}
+              placeholder={t.assistantPlaceholder} required maxLength={500} />
+            <button type="submit">{t.assistantSend}</button>
+          </form>
+          <div role="status">{assistantAnswer && <p className="assistant-answer">{assistantAnswer}</p>}</div>
+          <div className="assistant-links">
+            <a href={cv} download>{t.cv}</a>
+            <a href={`mailto:${t.emailAddress}`}>{t.email}</a>
+          </div>
+        </div>}
+        <button type="button" className="assistant-launcher" aria-expanded={assistantOpen}
+          onClick={() => setAssistantOpen(!assistantOpen)}>{t.assistantTitle}</button>
       </aside>
     </main>
   )

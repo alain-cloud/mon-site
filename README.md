@@ -39,7 +39,7 @@ The production output is generated in `dist/`; it is not committed. `npm run pre
 
 ## Updating content
 
-Edit the matching Markdown file in each `content/<language>/` directory and preserve its front matter and section structure. `content/README.md` documents the current authoring conventions, anonymization rules, and assistant endpoint contract. Review all four language versions before publishing a factual or career-history change.
+Edit the matching Markdown file in each `content/<language>/` directory and preserve its front matter and section structure. `content/README.md` documents the current authoring conventions, anonymization rules, and local assistant behavior. Review all four language versions before publishing a factual or career-history change.
 
 The featured architecture articles and their sample repositories are linked from the blog at `https://blog.alaeddinenajjar.com`. They are labeled as reference architectures or technical demonstrations, not as client engagements.
 
@@ -47,7 +47,7 @@ The featured architecture articles and their sample repositories are linked from
 
 Run `npm run check` to validate the production pages. The build renders localized HTML and generates the sitemap for the four language paths. The root defaults to English and remembers explicit language selections when storage is available. Replace the corresponding file in `public/cv/` whenever a CV changes. Markdown edits do not regenerate PDFs.
 
-Without a configured service, the recruiter assistant searches the current language locally.
+The recruiter assistant uses fixed topic rules and inverse document frequency to rank excerpts from the selected language. It runs entirely in the browser.
 
 ## GitHub Pages and custom domain
 
@@ -55,7 +55,7 @@ The active workflow builds with Node.js 22 and deploys `dist/` to GitHub Pages w
 
 ## Security and third-party services
 
-No API key or private assistant credential belongs in this static application. `VITE_RECRUITER_ASSISTANT_ENDPOINT`, if configured, is public in the generated JavaScript; the endpoint must enforce its own authentication, rate limiting, and server-side secret storage. YouTube embeds use the privacy-enhanced host and load lazily.
+YouTube embeds use the privacy-enhanced host and load lazily.
 
 ## Licensing
 
