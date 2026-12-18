@@ -47,9 +47,9 @@ I investigated and documented hardware and software faults affecting Dell server
 ## Printing & Packaging Solutions · Tunisia
 2008 — 2009
 **Technical Systems Analyst** (Mar 2008 — Mar 2009)
-I worked in Tunisia as a technical systems analyst from March 2008 to March 2009, between my IT role at Groupe Beneteau and my move into technical support at Dell.
+I monitored servers and applications with SCOM and Nagios. When production incidents occurred, I diagnosed faults and worked to restore service within agreed time frames. I escalated major incidents to second-line support and kept system documentation up to date.
 
 ## Groupe Beneteau · Tunisia
 2004 — 2008
 **Information Technology Specialist** (Sep 2004 — Feb 2008)
-From September 2004 to February 2008, I worked in Tunisia as an information technology specialist. After three and a half years at Groupe Beneteau, I moved into technical systems analysis.
+I worked with clients to diagnose and resolve complex technical issues escalated by support teams. I maintained servers, applications, and network and security configurations. I also wrote operating procedures and developed training plans for system administrators and users.

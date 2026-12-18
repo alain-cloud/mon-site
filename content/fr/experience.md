@@ -47,9 +47,9 @@ J’ai analysé et documenté les défaillances matérielles et logicielles des 
 ## Printing & Packaging Solutions · Tunisie
 2008 — 2009
 **Analyste des systèmes techniques** (mars 2008 — mars 2009)
-En Tunisie, j’ai occupé le poste d’analyste des systèmes techniques de mars 2008 à mars 2009, entre mon expérience en informatique au Groupe Beneteau et mon passage au support technique chez Dell.
+J’ai surveillé les serveurs et les applications avec SCOM et Nagios. En cas d’incident de production, je diagnostiquais les anomalies et travaillais au rétablissement du service dans les délais convenus. Je transmettais les incidents majeurs au support de niveau 2 et tenais à jour la documentation des systèmes.
 
 ## Groupe Beneteau · Tunisie
 2004 — 2008
 **Spécialiste en technologies de l’information** (sept. 2004 — févr. 2008)
-De septembre 2004 à février 2008, j’ai travaillé en Tunisie comme spécialiste en technologies de l’information. Après ces trois ans et demi au Groupe Beneteau, j’ai poursuivi mon parcours dans l’analyse des systèmes techniques.
+J’ai travaillé avec les clients pour diagnostiquer et résoudre les problèmes techniques complexes transmis par les équipes de support. J’ai assuré la maintenance des serveurs, des applications et des configurations réseau et de sécurité. J’ai aussi rédigé les procédures d’exploitation et préparé des plans de formation pour les administrateurs et les utilisateurs.

@@ -47,9 +47,9 @@ Investigué y documenté fallos de hardware y software en servidores Dell. Hice 
 ## Printing & Packaging Solutions · Túnez
 2008 — 2009
 **Analista de sistemas técnicos** (mar. 2008 — mar. 2009)
-Trabajé en Túnez como analista de sistemas técnicos de marzo de 2008 a marzo de 2009, entre mi etapa en informática en Groupe Beneteau y mi incorporación al soporte técnico de Dell.
+Supervisé servidores y aplicaciones con SCOM y Nagios. Ante incidencias en producción, diagnosticaba las anomalías y trabajaba para restablecer el servicio dentro de los plazos acordados. Derivaba las incidencias graves al soporte de segundo nivel y mantenía actualizada la documentación de los sistemas.
 
 ## Groupe Beneteau · Túnez
 2004 — 2008
 **Especialista en tecnologías de la información** (sept. 2004 — feb. 2008)
-De septiembre de 2004 a febrero de 2008 trabajé en Túnez como especialista en tecnologías de la información. Tras tres años y medio en Groupe Beneteau, pasé al análisis de sistemas técnicos.
+Trabajé con los clientes para diagnosticar y resolver problemas técnicos complejos derivados por los equipos de soporte. Mantuve servidores, aplicaciones y configuraciones de red y seguridad. También redacté procedimientos operativos y preparé planes de formación para administradores y usuarios de los sistemas.
