@@ -109,3 +109,5 @@ body:has(dialog[open]) {overflow:hidden}
  .wordmark {font-size:17px}
  .theme,.hamburger,.chat-icon {width:32px;min-width:32px;padding:0}
 }
+
+.wordmark img {display:block}

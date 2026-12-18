@@ -69,7 +69,7 @@ export default function App({ language, t }) {
       <header className="topbar" onKeyDown={e=>{
         if(e.key==='Escape'){setMenu(false);e.currentTarget.querySelector('.hamburger').focus()}
       }}>
-        <a className="wordmark" href="#top" aria-label="&lt;AN/&gt; Alaeddine Najjar"><bdi dir="ltr">&lt;AN/&gt;</bdi></a>
+        <a className="wordmark" href="#top"><img src="/favicon.svg" width="32" height="32" alt="AN · Alaeddine Najjar" /></a>
         <button className="hamburger" aria-controls="navigation" aria-expanded={menu} aria-label={t.mainNav} onClick={()=>{setMenu(!menu);setAssistantOpen(false)}}>{menu?'×':'☰'}</button>
         <nav id="navigation" className={'nav-links'+(menu?' expanded':'')} onClick={()=>setMenu(false)} aria-label={t.mainNav}>
           {t.nav.map((label, index) => <a key={label} className={activeSection === sectionIds[index] ? 'active' : ''} aria-current={activeSection === sectionIds[index] ? 'location' : undefined} href={`#${sectionIds[index]}`}>{label}</a>)}
