@@ -9,7 +9,7 @@ const alternates = [...languages,'x-default'].map(lang =>
   `<link rel="alternate" hreflang="${lang}" href="${origin}${lang === 'x-default' ? 'en' : lang}/" />`).join('\n')
 for (const lang of languages) {
   const { t, html } = render(lang)
-  const title = escape('Alaeddine Najjar — ' + t.lead + ' ' + t.accent)
+  const title = escape('Alaeddine Najjar | ' + t.lead + ' ' + t.accent)
   const url = origin + lang + '/'
   const page = template.replace('lang="en"', `lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"`)
     .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')

@@ -1,3 +1,4 @@
+import Cloud from './Cloud.jsx'
 import { useEffect, useState } from 'react'
 import './App.css'
 import { ProjectDetails, BrandLogo } from './Experience.jsx'
@@ -55,7 +56,7 @@ export default function App({ language, t }) {
     <main className="site-shell" id="top">
       <a className="skip-link" href="#about">{t.skipToContent}</a>
       <header className="topbar">
-        <a className="wordmark" href="#top" aria-label="Alaeddine Najjar">AN<span>.</span></a>
+        <a className="wordmark" href="#top" aria-label="Alaeddine Najjar"><bdi dir="ltr">&lt;AN/&gt;</bdi></a>
         <nav className="nav-links" aria-label={t.mainNav}>
           {t.nav.map((label, index) => <a key={label} className={activeSection === sectionIds[index] ? 'active' : ''} aria-current={activeSection === sectionIds[index] ? 'location' : undefined} href={`#${sectionIds[index]}`}>{label}</a>)}
           <a href="https://blog.alaeddinenajjar.com" rel="noopener noreferrer">{t.blogLabel}</a>
@@ -64,39 +65,45 @@ export default function App({ language, t }) {
           <div className="language-switch" role="group" aria-label={t.languageSelection}>
             {['fr', 'en', 'es', 'ar'].map((code, index) => <span className="language-option" key={code}><a href={`/${code}/`} hrefLang={code} lang={code} className={language === code ? 'active' : ''} aria-current={language === code ? 'page' : undefined} onClick={() => { try { localStorage.setItem('language', code) } catch { /* storage disabled */ } }}>{code.toUpperCase()}</a>{index < 3 && <i>/</i>}</span>)}
           </div>
-          <a className="header-download" href={cv} download>{t.cv} <span>↗</span></a>
+          <a className="header-download" href={`mailto:${t.emailAddress}`}>{t.email} <span>↗</span></a>
         </div>
       </header>
 
       <section className="hero section-wrap" id="about">
         <div className="hero-copy">
-          <h1 className="hero-name">{language === 'ar' ? <>علاء الدين <span>النّجار</span></> : <>Alaeddine <span>NAJJAR</span></>}</h1>
-          <div className="availability">{t.available}</div>
-          <p className="role-label">{t.role}</p>
+          <h1 className="hero-name">{language === 'ar' ? <>علاء الدين <span>النّجار</span></> : <>Alaeddine <span>Najjar</span></>}</h1>
           <h2>{t.heroLead} <em>{t.heroAccent}</em></h2>
           <p className="hero-intro">{t.intro}</p>
           <div className="hero-actions">
-            <a className="button button-dark" href="#experience">{t.cta}<span>↗</span></a>
+            <a className="button button-dark" href="#experience">{t.cta}<span>↘</span></a>
             <a className="text-link" href={cv} download>{t.cv}<span>↓</span></a>
           </div>
-          <a className="direct-contact" href={`mailto:${t.emailAddress}`}>{t.email} ↗</a>
-          <p className="location"><span>⌖</span>{t.based}</p>
         </div>
-        <aside className="hero-card" aria-label={t.focus}>
-          <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
-          <div className="card-monogram">AN</div>
-          <div className="profile-card-heading"><small>{t.focus}</small><h3>{t.cardTitle}</h3><p>{t.cardTagline}</p></div>
-          <div className="hero-card-bottom">
-            <div className="profile-card-years"><span>{t.years}</span><p>{t.yearsLabel}</p></div>
-            <div className="profile-card-stats">{[[t.cardMetricOneLabel, ...t.impacts[0]], [t.cardMetricTwoLabel, ...t.impacts[1]]].map(([label, metric, text]) => <div className="profile-card-stat" key={label}><strong>{label}</strong><span><b>{metric}</b>{text}</span></div>)}</div>
-          </div>
-          <span className="card-star">✳</span>
-        </aside>
+        <Cloud />
+      </section>
+
+      <section className="metrics section-wrap" aria-label={t.impactLabel}>
+        {[[t.years, t.yearsLabel], ...t.impacts.slice(0, 3)].map(([value, label]) =>
+          <article key={value}>
+            <strong><bdi dir={/[أ-ي]/.test(value) ? 'rtl' : 'ltr'}>{value}</bdi></strong>
+            <p>{label}</p>
+          </article>
+        )}
       </section>
 
       <section className="impact-section section-wrap" aria-labelledby="impact-title">
-        <div className="section-heading impact-heading"><p className="eyebrow">{t.impactLabel}</p><h2 id="impact-title">{t.impactTitle}</h2></div>
-        <div className="impact-grid">{t.impacts.map(([metric, text], index) => <article className={`impact-item${index === t.impacts.length - 1 ? ' impact-item-featured' : ''}`} key={metric}><strong>{metric === '950 k€' ? <bdi dir="ltr">{metric}</bdi> : metric}</strong><p>{text}</p></article>)}</div>
+        <div className="section-heading impact-heading">
+          <p className="eyebrow">{t.impactLabel}</p>
+          <h2 id="impact-title">{t.impactTitle}</h2>
+          <p className="location">{t.based}</p>
+        </div>
+        <div className="impact-grid">
+          {t.impacts.slice(3).map(([metric, text]) =>
+            <article className="impact-item" key={metric}>
+              <strong>{metric}</strong><p>{text}</p>
+            </article>
+          )}
+        </div>
       </section>
 
       <Cases t={t} language={language} />

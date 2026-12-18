@@ -7,6 +7,9 @@ const sitemap = await readFile('dist/sitemap.xml','utf8')
 const langs = ['en','fr','es','ar']
 for (const lang of langs) test(lang + ' — static page, links, CV and profile search', async () => {
   const page = await readFile('dist/' + lang + '/index.html','utf8')
+  assert.ok(page.includes('<title>Alaeddine Najjar | '))
+  assert.ok(page.includes('class="cloud-stack"'))
+  assert.ok(page.includes('class="metrics section-wrap"'))
   const url = 'https://alaeddinenajjar.com/' + lang + '/'
   assert.ok(sitemap.includes('<loc>' + url + '</loc>'))
   assert.ok(page.includes('rel="canonical" href="' + url + '"'))
