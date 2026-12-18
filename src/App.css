@@ -22,7 +22,7 @@ button { font: inherit; }
 .top-actions { display: flex; align-items: center; gap: 23px; }
 .language-switch { border: 0; background: none; display: flex; gap: 6px; align-items: center; color: #8494a8; font-size: 11px; cursor: pointer; padding: 8px 0; }
 .language-option { display: inline-flex; align-items: center; gap: 6px; }
-.language-switch button { padding: 0; border: 0; background: transparent; color: #8494a8; font: inherit; cursor: pointer; }
+.language-switch a { padding: 0; border: 0; background: transparent; color: #8494a8; font: inherit; cursor: pointer; }
 .language-switch .active { color: #17263b; font-weight: 700; }
 .language-switch i { font-style: normal; color: #c7d2e0; }
 .header-download { color: #17263b; border-bottom: 1px solid #17263b; padding: 9px 0; }
@@ -299,3 +299,31 @@ button { font: inherit; }
 @keyframes closing-glow { from { transform: translate3d(-3%, 2%, 0); } to { transform: translate3d(4%, -2%, 0); } }
 @keyframes decoration-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+
+.language-switch a { display:inline-grid; place-items:center; min-width:26px; min-height:32px; color:#465d78; text-decoration:none }
+.language-switch .active { text-decoration:underline; text-underline-offset:5px }
+.direct-contact { display:inline-block; margin-top:16px; color:#245d98; font-size:14px; text-underline-offset:4px }
+.hero-actions { flex-wrap:wrap }
+.hero .role-label, .section-wrap .eyebrow {color:#516780}
+.assistant-answer { white-space:pre-line; overflow-wrap:anywhere }
+.assistant-panel { max-height:72dvh; overflow:auto }
+[dir=rtl] .hero h2 { letter-spacing:normal; line-height:1.35 }
+@media(max-width:600px){
+  .hero h2 {font-size:clamp(32px,8vw,42px);letter-spacing:-1.4px}
+  .hero-actions {gap:16px}
+  .top-actions .header-download {display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after {scroll-behavior:auto!important; transition:none!important; animation:none!important}
+}
+.cases { padding-block:32px; border-block:1px solid #ccd9e7 }
+.cases h2 { margin:0 0 16px; font-size:clamp(24px,3vw,36px); letter-spacing:-.03em }
+.cases summary { padding:16px 0; cursor:pointer; font-weight:700; color:#215887 }
+.cases details+details { border-top:1px solid #dce5ef }
+.cases p { max-width:76ch; color:#405977; line-height:1.65 }
+@media (max-width:1250px) {
+  .topbar { position:relative; height:auto; display:grid; grid-template-columns:1fr auto; padding-top:12px }
+  .nav-links { grid-column:1/-1; grid-row:2; margin:8px 0; gap:0 18px; flex-wrap:wrap; overflow:visible }
+  .nav-links a { padding-block:8px }
+  html { scroll-padding-top:12px }
+}

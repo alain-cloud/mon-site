@@ -30,10 +30,10 @@ The production output is generated in `dist/`; it is not committed. `npm run pre
 ## Repository structure
 
 - `content/{en,fr,es,ar}/` — localized profile, impact, expertise, community, experience, projects, credentials, and contact content.
-- `src/App.jsx` — page composition, language selection, CV generation, and interactions.
-- `src/contentUtils.js` — Markdown/front-matter parsing shared by the portfolio and CV.
+- `src/App.jsx` — page composition, language selection, CV links, and interactions.
+- `src/contentUtils.js` — Markdown/front-matter parsing for the portfolio.
 - `public/logos/` — locally stored employer and credential marks.
-- `public/cv/` — existing reference CV files.
+- `public/cv/` — downloadable CV files.
 - `test/` — Node.js unit tests.
 - `.github/workflows/static.yml` — active GitHub Pages build and deployment workflow.
 
@@ -43,13 +43,15 @@ Edit the matching Markdown file in each `content/<language>/` directory and pres
 
 The featured architecture articles and their sample repositories are linked from the blog at `https://blog.alaeddinenajjar.com`. They are labeled as reference architectures or technical demonstrations, not as client engagements.
 
-## CV generation
+## Localized pages and CVs
 
-The English, French, and Spanish CVs are generated in the browser from the selected language's portfolio content. The Arabic CV opens a print-ready page so the browser can shape right-to-left text; choose **Save as PDF** in the print dialog.
+Run `npm run check` to validate the production pages. The build renders localized HTML and generates the sitemap for the four language paths. The root defaults to English and remembers explicit language selections when storage is available. Replace the corresponding file in `public/cv/` whenever a CV changes. Markdown edits do not regenerate PDFs.
+
+Without a configured service, the recruiter assistant searches the current language locally.
 
 ## GitHub Pages and custom domain
 
-The active workflow builds with Node.js 22 and deploys `dist/` to GitHub Pages when changes are pushed to `main`. Vite's relative asset paths support both the GitHub project URL and the configured custom domain. Deployment workflow and domain settings should be changed only when the hosting model changes.
+The active workflow builds with Node.js 22 and deploys `dist/` to GitHub Pages when changes are pushed to `main`. The site expects to be served at the root of alaeddinenajjar.com. Deployment workflow and domain settings should be changed only when the hosting model changes.
 
 ## Security and third-party services
 

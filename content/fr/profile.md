@@ -1,9 +1,9 @@
 ---
 badge: DIRIGEANT TECHNOLOGIQUE · PLUS DE 20 ANS D’EXPÉRIENCE
-role: CTO DE COMPTES · FINOPS · CLOUD ET ARCHITECTURE D’ENTREPRISE
-lead: La technologie au croisement de
-accent: l’innovation et de la stratégie.
-intro: Je dirige des équipes, conçois des plateformes informatiques résilientes et pilote des transformations numériques au service des objectifs d’affaires. Mon expérience couvre le cloud, la cybersécurité, les logiciels et l’architecture d’entreprise.
+role: STRATÉGIE CLOUD · FINOPS · CYBERSÉCURITÉ
+lead: CTO de comptes
+accent: & architecte cloud
+intro: J’accompagne les entreprises dans leur transformation numérique, la sécurisation de leurs plateformes Azure et la maîtrise de leurs coûts cloud.
 cta: Découvrir mon parcours
 location: Basé en France · Expérience internationale
 years: 20+ ans

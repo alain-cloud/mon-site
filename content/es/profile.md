@@ -1,9 +1,9 @@
 ---
 badge: DIRECTIVO TECNOLÓGICO · MÁS DE 20 AÑOS DE EXPERIENCIA
-role: CTO DE CUENTAS · FINOPS · CLOUD Y ARQUITECTURA EMPRESARIAL
-lead: La tecnología, en el punto de encuentro entre
-accent: innovación y estrategia.
-intro: Dirijo equipos, diseño plataformas de TI resilientes y lidero transformaciones digitales alineadas con los objetivos de negocio. Mi experiencia abarca cloud, ciberseguridad, software y arquitectura empresarial.
+role: ESTRATEGIA CLOUD · FINOPS · CIBERSEGURIDAD
+lead: CTO de cuentas
+accent: y arquitecto cloud
+intro: Ayudo a las empresas a modernizar su tecnología, proteger sus plataformas Azure y controlar los costes de la nube.
 cta: Descubrir mi trayectoria
 location: Afincado en Francia · Experiencia internacional
 years: Más de 20 años

@@ -34,7 +34,7 @@ export function parseProjectGroups(body) {
     const projects = projectSections.map((project) => {
       const [projectTitle, ...rest] = project.split('\n')
       const lines = rest.map((line) => line.trim()).filter(Boolean)
-      const role = (lines.shift() || '').replace(/^(Role|Rôle)\s*:\s*/, '')
+      const role = (lines.shift() || '').replace(/^(Role|Rôle|Función|الدور)\s*:\s*/, '')
       return { title: projectTitle.trim(), role, description: lines.join(' ') }
     })
     return { title, projects }
