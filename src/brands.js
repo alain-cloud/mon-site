@@ -17,7 +17,7 @@ export function employerBrand(company) {
 
 export function certificationBrand(cert) {
   if (/anthropic|claude/i.test(cert)) return { slug: 'anthropic', initials: 'A', label: 'Anthropic' }
-  if (/microsoft|azure/i.test(cert)) return { slug: 'microsoft', initials: 'MS', label: 'Microsoft' }
+  if (/microsoft|azure/i.test(cert) && !/citrix/i.test(cert)) return { slug: 'microsoft', initials: 'MS', label: 'Microsoft' }
   if (/dell/i.test(cert)) return { slug: 'dell', initials: 'D', label: 'Dell Technologies' }
   if (/linux foundation|finops/i.test(cert)) return { slug: 'linuxfoundation', initials: 'LF', label: 'The Linux Foundation' }
   if (/amazon web services|\baws\b/i.test(cert)) return { slug: 'amazonaws', initials: 'AWS', label: 'Amazon Web Services' }

@@ -1,3 +1,4 @@
+import { badgeFor } from './badges.js'
 import { useEffect, useRef, useState } from 'react'
 import { BrandLogo } from './Experience.jsx'
 import { certificationBrand } from './brands.js'
@@ -70,8 +71,14 @@ export function Gallery({t,l}) {
       <option value="">{l[2]} ({t.certs.length})</option>
       {providers.map(name=><option key={name}>{name}</option>)}
     </select></label>
-    <div className="cert-list" aria-live="polite">{certs.map(cert=><div className="cert-item" key={cert}>
-      <BrandLogo {...certificationBrand(cert)} className="cert-brand-logo"/><bdi>{cert}</bdi>
-    </div>)}</div>
+    <div className="cert-list" aria-live="polite">{certs.map(cert=>{
+      const badge = badgeFor(cert)
+      return <div className="cert-item" key={cert}>
+        {badge ? <a className="credential" href={badge.source} target="_blank" rel="noopener noreferrer">
+          <img loading="lazy" decoding="async" width="104" height="104" src={'/badges/'+badge.file} alt=""/>
+          <bdi>{cert} <span aria-hidden="true">↗</span></bdi>
+        </a> : <><BrandLogo {...certificationBrand(cert)} className="cert-brand-logo"/><bdi>{cert}</bdi></>}
+      </div>
+    })}</div>
   </div>
 }

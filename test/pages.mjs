@@ -37,6 +37,8 @@ for (const lang of langs) test(lang + ' — static page, links, CV and profile s
   assert.ok(compareJob(profile,'Terraform Azure SQL')[0].includes('Azure'))
   assert.ok(page.includes('class="pillars"'))
   assert.ok(page.includes('class="gallery"'))
+  assert.equal((page.match(/class="credential"/g) || []).length,16)
+  for (const [,file] of page.matchAll(/src="(\/badges\/[^"]+)"/g)) assert.ok((await readFile("dist"+file)).length>100)
   for(let n=1;n<=(['fr','en'].includes(lang)?8:7);n++){
     const png = await readFile('dist/previews/'+lang+'-'+n+'.png')
     assert.equal(png.toString('ascii',1,4),'PNG')
