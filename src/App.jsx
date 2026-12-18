@@ -169,9 +169,11 @@ export default function App({ language, t }) {
               <select className="employers" defaultValue="" onChange={event=>{
                 const job = document.getElementById(event.target.value)
                 if(!job) return
-                job.querySelector('details').open = true
+                const details = job.querySelector('details')
+                if (details) details.open = true
                 job.scrollIntoView({block:'start'})
-                job.querySelector('summary').focus({preventScroll:true})
+                const focusTarget = job.querySelector('summary') ?? job
+                focusTarget.focus({preventScroll:true})
                 event.target.value=''
               }}>
                 <option value="">—</option>
@@ -180,10 +182,10 @@ export default function App({ language, t }) {
             </label>
             {t.jobs.map((job,i) => {
             const careerProjects = t.careerProjectGroups.find((group) => job.company.startsWith(group.title))
-            return <article id={'job-'+i} className="job" key={job.company}>
+            return <article id={'job-'+i} className="job" tabIndex={-1} key={job.company}>
               <div className="job-date">{job.date}</div>
               <div className="job-content"><span className="timeline-dot" /><h3 className="employer-heading"><BrandLogo {...employerBrand(job.company)} label={job.company} className="employer-brand-logo" />{job.company}</h3><p className="job-title">{job.title}</p>
-                <details className="job-overview"><summary>{t.experienceDetailsLabel}</summary><p className="job-description">{job.text}</p></details>
+                {job.text?.trim() && <details className="job-overview"><summary>{t.experienceDetailsLabel}</summary><p className="job-description">{job.text}</p></details>}
                 {job.company.startsWith('Fujitsu') && <ProjectDetails groups={t.projectGroups} toggleLabel={t.projectsToggleLabel} roleLabel={t.projectRoleLabel} />}
                 {careerProjects && <ProjectDetails groups={[careerProjects]} toggleLabel={t.careerProjectsToggleLabel} roleLabel={t.careerProjectRoleLabel} />}
               </div>

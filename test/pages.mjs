@@ -23,6 +23,13 @@ for (const lang of langs) test(lang + ' — static page, links, CV and profile s
   assert.ok(page.includes('href="' + cv + '"'))
   assert.equal((await readFile('dist' + cv)).toString('ascii',0,5),'%PDF-')
   const profile = JSON.parse(page.match(/id="profile">(.+?)<\/script>/)[1])
+  assert.equal(profile.jobs.length,10)
+  const descriptions = [...page.matchAll(/<p class="job-description">([^<]+)<\/p>/g)]
+  assert.equal(descriptions.length,profile.jobs.length)
+  for(const [index,job] of profile.jobs.entries()){
+    assert.ok(job.text.trim(), job.company)
+    assert.ok(descriptions[index][1].trim(),job.company)
+  }
   const [role, savings, certs, languages] = profile.topics
   assert.ok(searchProfile(profile,role).includes(profile.jobs[0].company))
   assert.match(searchProfile(profile,savings), /950/)
