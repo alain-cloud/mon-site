@@ -3,7 +3,9 @@ const tokens = text => new Set(normalize(text).match(/[\p{L}\d]+/gu) || [])
 
 // Match a known topic first. Otherwise rank published excerpts by rare shared terms.
 export function searchProfile(t, question) {
-  const q = normalize(question)
+  const q = normalize(question).replace(/[\p{L}]+/gu,correct)
+    .replace(/badges?|accreditations?|credenciales|اعتمادات/g,'certifications')
+    .replace(/reductions? de couts|cost cuts|ahorro de costes|توفير/g,'savings')
   if (/contact|e[- ]?mail|courriel|joindre|correo|reach out|تواصل|بريد/.test(q)) return t.emailAddress
   if (/langue|language|idioma|لغات|لغة/.test(q)) return t.languageText
   if (/\bformation\b|diplome|education|estudios|formacion|تعليم|دراس/.test(q)) return t.educationText
@@ -39,4 +41,30 @@ export function searchProfile(t, question) {
   if (/experience|experiencia|parcours|career|خبرة|مسيرة/.test(q)) return t.available + '\n' + t.experienceIntro
   if (/competences|skills|habilidades|مهارات/.test(q)) return t.expertise.map(item => item[1]).join('\n')
   return t.noMatch
+}
+
+const vocabulary = 'azure aws finops terraform microsoft certifications certification certificaciones certificates savings economies ahorros langues idiomas languages contact leadership architecture experience شهادات اقتصاديات لغات'.split(' ')
+function correct(word) {
+  if (word.length<5 || vocabulary.includes(word)) return word
+  const remove = (s,i)=>s.slice(0,i)+s.slice(i+1)
+  return vocabulary.find(term=>{
+    if (Math.abs(term.length-word.length)>1) return false
+    for(let i=0;i<Math.max(term.length,word.length);i++){
+      if (remove(term,i)===word || remove(word,i)===term || remove(term,i)===remove(word,i)) return true
+      if (word.slice(0,i)+word[i+1]+word[i]+word.slice(i+2)===term) return true
+    }
+    return false
+  }) || word
+}
+
+export function compareJob(t,text) {
+  const profile = tokens(JSON.stringify([t.jobs,t.expertise,t.projectGroups,t.careerProjectGroups,t.certs,t.impacts]))
+  const terms = tokens(text)
+  const skills = 'Azure AWS GCP Kubernetes Terraform Docker FinOps Python Java SQL GitHub Linux Citrix TOGAF ITIL IAM DevOps Agile Scrum SOC SIEM VMware Ansible SAP Oracle GitLab Jenkins OpenShift PowerShell Cisco Salesforce React Rust Go JavaScript TypeScript Cloud ISO COBIT ITSM Leadership Architecture'.split(' ')
+  const result = [[],[]]
+  for(const name of skills){
+    const key = normalize(name)
+    if(terms.has(key)) result[profile.has(key)?0:1].push(name)
+  }
+  return result
 }

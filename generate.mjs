@@ -11,7 +11,15 @@ for (const lang of languages) {
   const { t, html } = render(lang)
   const title = escape('Alaeddine Najjar | ' + t.lead + ' ' + t.accent)
   const url = origin + lang + '/'
+  const schema = JSON.parse(template.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+  const profile = {
+    '@context':'https://schema.org', '@type':'ProfilePage', url, inLanguage:lang,
+    description:t.intro,
+    mainEntity:{...schema, '@id':origin+'#person', jobTitle:t.lead, url:origin}
+  }
   const page = template.replace('lang="en"', `lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"`)
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () =>
+      `<script type="application/ld+json">${JSON.stringify(profile).replaceAll('<','\\u003c')}</script>`)
     .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
     .replace(/((?:og|twitter):title" content=")[^"]+/g, (_,prefix) => prefix + title)
     .replace(/(description" content=")[^"]+/g, (_,prefix) => prefix + escape(t.intro))

@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+@font-face { font-family:'Noto Sans Arabic'; font-weight:200 800; font-display:swap; src:url('@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2') format('woff2') }
+@font-face { font-family:'Manrope'; font-weight:200 800; font-display:swap; src:url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2') }
+@font-face { font-family:'DM Sans'; font-weight:200 800; font-display:swap; src:url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2') }
 
 :root { font-family: 'DM Sans', sans-serif; color: #17263b; background: #f4f7fb; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
 * { box-sizing: border-box; }

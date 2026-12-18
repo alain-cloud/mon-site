@@ -60,3 +60,10 @@ YouTube embeds use the privacy-enhanced host and load lazily.
 ## Licensing
 
 No repository-wide license file is currently declared. Local brand marks remain subject to their owners' trademark and brand-use requirements; see `public/logos/README.md`.
+
+## CV previews and local interaction
+
+After replacing a CV, regenerate its previews with Poppler, for example
+`pdftoppm -scale-to 1600 -png public/cv/Alaeddine-Najjar-CV-FR.pdf public/previews/fr`.
+Check page counts in the preview component and page tests if pagination changes.
+The viewer loads only the current page. The assistant retains up to five questions in component memory. Job comparison matches a fixed vocabulary against the profile and does not evaluate candidate suitability. Only theme and language preferences use browser storage.

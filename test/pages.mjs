@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { searchProfile } from '../src/search.js'
+import { compareJob, searchProfile } from '../src/search.js'
 
 const sitemap = await readFile('dist/sitemap.xml','utf8')
 const langs = ['en','fr','es','ar']
@@ -30,6 +30,17 @@ for (const lang of langs) test(lang + ' — static page, links, CV and profile s
   assert.equal(searchProfile(profile,languages),profile.languageText)
   assert.equal(searchProfile(profile,'xyzzy'),profile.noMatch)
   assert.equal(searchProfile(profile,'Contact'),profile.emailAddress)
+  const schema = JSON.parse(page.match(/application\/ld\+json">(.+?)<\/script>/)[1])
+  assert.equal(schema.inLanguage,lang)
+  assert.equal(schema.mainEntity.jobTitle,profile.lead)
+  assert.match(searchProfile(profile,'certificatons AWS'),/AWS/)
+  assert.ok(compareJob(profile,'Terraform Azure SQL')[0].includes('Azure'))
+  assert.ok(page.includes('class="pillars"'))
+  assert.ok(page.includes('class="gallery"'))
+  for(let n=1;n<=(['fr','en'].includes(lang)?8:7);n++){
+    const png = await readFile('dist/previews/'+lang+'-'+n+'.png')
+    assert.equal(png.toString('ascii',1,4),'PNG')
+  }
   assert.match(searchProfile(profile,'SQL'),/950/)
   assert.ok(page.split('id="profile"')[0].includes(profile.intro))
   assert.ok(page.includes(encodeURIComponent(url)))

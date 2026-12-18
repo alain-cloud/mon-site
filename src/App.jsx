@@ -2,21 +2,32 @@ import Cloud from './Cloud.jsx'
 import { useEffect, useState } from 'react'
 import './App.css'
 import { ProjectDetails, BrandLogo } from './Experience.jsx'
-import { searchProfile } from './search.js'
-import { employerBrand, certificationBrand } from './brands.js'
+import { labels, useMotion } from './features.js'
+import { Theme, Preview, Leadership, Gallery } from './Features.jsx'
+import './modern.css'
+import { compareJob, searchProfile } from './search.js'
+import { employerBrand } from './brands.js'
 import Cases from './Cases.jsx'
 
 const sectionIds = ['about', 'expertise', 'architecture', 'community', 'experience', 'credentials', 'contact']
 
 export default function App({ language, t }) {
+  useMotion()
+  const l = labels[language]
+  const [menu,setMenu] = useState(false)
+  const [history,setHistory] = useState([])
+  const [offer,setOffer] = useState('')
+  const [comparison,setComparison] = useState(null)
   const cv = '/cv/Alaeddine-Najjar-CV-' + language.toUpperCase() + '.pdf'
   const url = 'https://alaeddinenajjar.com/' + language + '/'
   const [assistantOpen, setAssistantOpen] = useState(false)
   const [question, setQuestion] = useState('')
   const [assistantAnswer, setAssistantAnswer] = useState('')
   const askAssistant = text => {
-    setQuestion(text)
-    setAssistantAnswer(searchProfile(t, text))
+    const answer = searchProfile(t,text)
+    setQuestion('')
+    setAssistantAnswer(answer)
+    setHistory(items=>[...items.slice(-4),{text,answer}])
   }
   const [linkCopied, setLinkCopied] = useState(false)
   const [activeSection, setActiveSection] = useState('about')
@@ -55,9 +66,12 @@ export default function App({ language, t }) {
   return (
     <main className="site-shell" id="top">
       <a className="skip-link" href="#about">{t.skipToContent}</a>
-      <header className="topbar">
-        <a className="wordmark" href="#top" aria-label="Alaeddine Najjar"><bdi dir="ltr">&lt;AN/&gt;</bdi></a>
-        <nav className="nav-links" aria-label={t.mainNav}>
+      <header className="topbar" onKeyDown={e=>{
+        if(e.key==='Escape'){setMenu(false);e.currentTarget.querySelector('.hamburger').focus()}
+      }}>
+        <a className="wordmark" href="#top" aria-label="&lt;AN/&gt; Alaeddine Najjar"><bdi dir="ltr">&lt;AN/&gt;</bdi></a>
+        <button className="hamburger" aria-controls="navigation" aria-expanded={menu} aria-label={t.mainNav} onClick={()=>{setMenu(!menu);setAssistantOpen(false)}}>{menu?'×':'☰'}</button>
+        <nav id="navigation" className={'nav-links'+(menu?' expanded':'')} onClick={()=>setMenu(false)} aria-label={t.mainNav}>
           {t.nav.map((label, index) => <a key={label} className={activeSection === sectionIds[index] ? 'active' : ''} aria-current={activeSection === sectionIds[index] ? 'location' : undefined} href={`#${sectionIds[index]}`}>{label}</a>)}
           <a href="https://blog.alaeddinenajjar.com" rel="noopener noreferrer">{t.blogLabel}</a>
         </nav>
@@ -65,6 +79,13 @@ export default function App({ language, t }) {
           <div className="language-switch" role="group" aria-label={t.languageSelection}>
             {['fr', 'en', 'es', 'ar'].map((code, index) => <span className="language-option" key={code}><a href={`/${code}/`} hrefLang={code} lang={code} className={language === code ? 'active' : ''} aria-current={language === code ? 'page' : undefined} onClick={() => { try { localStorage.setItem('language', code) } catch { /* storage disabled */ } }}>{code.toUpperCase()}</a>{index < 3 && <i>/</i>}</span>)}
           </div>
+          <Theme label={l[0]}/>
+          <button className="chat-icon" aria-label={t.assistantTitle} aria-expanded={assistantOpen}
+            onClick={()=>{setMenu(false);setAssistantOpen(!assistantOpen)}}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d="M5 3h14q3 0 3 3v9q0 3-3 3h-8l-6 4v-4q-3 0-3-3V6q0-3 3-3Z"/><path d="M7 9h10M7 13h6"/>
+            </svg>
+          </button>
           <a className="header-download" href={`mailto:${t.emailAddress}`}>{t.email} <span>↗</span></a>
         </div>
       </header>
@@ -76,6 +97,7 @@ export default function App({ language, t }) {
           <p className="hero-intro">{t.intro}</p>
           <div className="hero-actions">
             <a className="button button-dark" href="#experience">{t.cta}<span>↘</span></a>
+            <Preview language={language} t={t} cv={cv}/>
             <a className="text-link" href={cv} download>{t.cv}<span>↓</span></a>
           </div>
         </div>
@@ -85,20 +107,21 @@ export default function App({ language, t }) {
       <section className="metrics section-wrap" aria-label={t.impactLabel}>
         {[[t.years, t.yearsLabel], ...t.impacts.slice(0, 3)].map(([value, label]) =>
           <article key={value}>
-            <strong><bdi dir={/[أ-ي]/.test(value) ? 'rtl' : 'ltr'}>{value}</bdi></strong>
+            <strong><span className="spoken">{value}</span><bdi aria-hidden="true" dir={/[أ-ي]/.test(value) ? 'rtl' : 'ltr'}>{value}</bdi></strong>
             <p>{label}</p>
           </article>
         )}
       </section>
 
-      <section className="impact-section section-wrap" aria-labelledby="impact-title">
+      <Leadership t={t} l={l}/>
+      <section id="impact" className="impact-section section-wrap" aria-labelledby="impact-title">
         <div className="section-heading impact-heading">
           <p className="eyebrow">{t.impactLabel}</p>
           <h2 id="impact-title">{t.impactTitle}</h2>
           <p className="location">{t.based}</p>
         </div>
         <div className="impact-grid">
-          {t.impacts.slice(3).map(([metric, text]) =>
+          {t.impacts.slice(3,4).map(([metric, text]) =>
             <article className="impact-item" key={metric}>
               <strong>{metric}</strong><p>{text}</p>
             </article>
@@ -141,9 +164,23 @@ export default function App({ language, t }) {
       <section className="experience-section" id="experience">
         <div className="section-wrap experience-inner">
           <div className="section-heading"><p className="eyebrow">{t.experienceEyebrow}</p><h2>{t.experienceTitle}</h2><p className="section-intro">{t.experienceIntro}</p></div>
-          <div className="timeline">{t.jobs.map((job) => {
+          <div className="timeline">
+            <label>{l[17]}
+              <select className="employers" defaultValue="" onChange={event=>{
+                const job = document.getElementById(event.target.value)
+                if(!job) return
+                job.querySelector('details').open = true
+                job.scrollIntoView({block:'start'})
+                job.querySelector('summary').focus({preventScroll:true})
+                event.target.value=''
+              }}>
+                <option value="">—</option>
+                {t.jobs.map((job,i)=><option key={job.company} value={'job-'+i}>{job.company}</option>)}
+              </select>
+            </label>
+            {t.jobs.map((job,i) => {
             const careerProjects = t.careerProjectGroups.find((group) => job.company.startsWith(group.title))
-            return <article className="job" key={job.company}>
+            return <article id={'job-'+i} className="job" key={job.company}>
               <div className="job-date">{job.date}</div>
               <div className="job-content"><span className="timeline-dot" /><h3 className="employer-heading"><BrandLogo {...employerBrand(job.company)} label={job.company} className="employer-brand-logo" />{job.company}</h3><p className="job-title">{job.title}</p>
                 <details className="job-overview"><summary>{t.experienceDetailsLabel}</summary><p className="job-description">{job.text}</p></details>
@@ -157,7 +194,7 @@ export default function App({ language, t }) {
 
       <section className="credentials-section section-wrap" id="credentials">
         <div className="section-heading"><p className="eyebrow">{t.credentialsEyebrow}</p><h2>{t.credentialsTitle}</h2><p className="section-intro">{t.credentialsIntro}</p></div>
-        <div className="credentials-grid"><div className="cert-list">{t.certs.map((cert) => <div className="cert-item" key={cert}><BrandLogo {...certificationBrand(cert)} className="cert-brand-logo" />{cert}</div>)}</div><div className="detail-cards"><article><p className="eyebrow">{t.education}</p><p className="detail-copy">{t.educationText.split('\n').map((line) => <span key={line}>{line}</span>)}</p></article><article><p className="eyebrow">{t.languages}</p><p className="detail-copy">{t.languageText.split('\n').map((line) => <span key={line}>{line}</span>)}</p></article><article><p className="eyebrow">{t.recognition}</p><p className="detail-copy">{t.recognitionText}</p></article></div></div>
+        <div className="credentials-grid"><Gallery t={t} l={l}/><div className="detail-cards"><article><p className="eyebrow">{t.education}</p><p className="detail-copy">{t.educationText.split('\n').map((line) => <span key={line}>{line}</span>)}</p></article><article><p className="eyebrow">{t.languages}</p><p className="detail-copy">{t.languageText.split('\n').map((line) => <span key={line}>{line}</span>)}</p></article><article><p className="eyebrow">{t.recognition}</p><p className="detail-copy">{t.recognitionText}</p></article></div></div>
       </section>
 
       <section className="closing-section section-wrap" id="contact">
@@ -174,7 +211,7 @@ export default function App({ language, t }) {
         <div className="closing-decoration" aria-hidden="true">✳</div>
       </section>
       <footer className="footer section-wrap"><span>{t.footer}</span><a href="#top">{t.backTop}</a></footer>
-      <aside className="recruiter-assistant" onKeyDown={e => { if (e.key === "Escape") { setAssistantOpen(false); e.currentTarget.querySelector(".assistant-launcher").focus() } }}>
+      <aside className="recruiter-assistant" onKeyDown={e => { if (e.key === "Escape") { setAssistantOpen(false); document.querySelector(matchMedia('(max-width:800px)').matches ? '.chat-icon' : '.assistant-launcher').focus() } }}>
         {assistantOpen && <div className="assistant-panel" role="dialog" aria-modal="false" aria-labelledby="assistant-title">
           <div className="assistant-heading">
             <strong id="assistant-title">{t.assistantTitle}</strong>
@@ -182,7 +219,7 @@ export default function App({ language, t }) {
           </div>
           <p>{t.assistantPrompt}</p>
           <div className="assistant-topics">
-            {t.topics.map(topic => <button key={topic} type="button" onClick={() => askAssistant(topic)}>{topic}</button>)}
+            {[...t.topics, ...(/azure|aws|finops/i.test(history.at(-1)?.text || '') ? [t.topics[2]+' '+history.at(-1).text.match(/azure|aws|finops/i)[0].toUpperCase()] : [])].filter(topic=>topic!==history.at(-1)?.text).map(topic => <button key={topic} type="button" onClick={() => askAssistant(topic)}>{topic}</button>)}
           </div>
           <form onSubmit={event => { event.preventDefault(); askAssistant(question) }}>
             <input aria-label={t.assistantPlaceholder} autoFocus value={question}
@@ -191,6 +228,19 @@ export default function App({ language, t }) {
             <button type="submit">{t.assistantSend}</button>
           </form>
           <div role="status">{assistantAnswer && <p className="assistant-answer">{assistantAnswer}</p>}</div>
+          {assistantAnswer && <div className="jump">
+            {['expertise','experience','credentials'].map(id=><a href={'#'+id} key={id} onClick={()=>setAssistantOpen(false)}>{t.nav[sectionIds.indexOf(id)]} ↗</a>)}
+          </div>}
+          {history.length>0 && <details className="history"><summary>{l[12]} ({history.length})</summary>
+            {history.map(({text,answer},i)=><article key={i}><strong>{text}</strong><p>{answer}</p></article>)}
+            <button onClick={()=>{setHistory([]);setAssistantAnswer('')}}>{l[13]}</button>
+          </details>}
+          <details className="compare"><summary>{l[8]}</summary>
+            <textarea maxLength={12000} placeholder={l[9]} aria-label={l[9]} value={offer} onChange={e=>{setOffer(e.target.value);setComparison(null)}}/>
+            <button disabled={!offer.trim()} onClick={()=>setComparison(compareJob(t,offer))}>{l[8]}</button>
+            <button onClick={()=>{setOffer('');setComparison(null)}}>{l[13]}</button>
+            {comparison && <div role="status">{comparison.flat().length ? comparison.map((items,i)=><p key={i}><strong>{l[10+i]}</strong><br/>{items.join(' · ') || '—'}</p>) : l[16]}</div>}
+          </details>
           <div className="assistant-links">
             <a href={cv} download>{t.cv}</a>
             <a href={`mailto:${t.emailAddress}`}>{t.email}</a>
