@@ -9,13 +9,15 @@ recognitionLabel: التقدير
 ---
 ## Certifications
 - Claude Certified Architect - Professional · Anthropic
-- You, Me and Microsoft 2026 – Business Acceleration Day Participant · Microsoft
+- Claude Certified Architect - Associate · Anthropic
+- Microsoft Certified: DevOps Engineer Expert · Microsoft
+- Microsoft Certified: AI Transformation Leader · Microsoft
+- Microsoft Certified: Azure AI Apps and Agents Developer Associate · Microsoft
 - Microsoft Certified: Azure Solutions Architect Expert · Microsoft
 - Dell Certified Systems Expert (DCSE) · Dell Technologies
 - XM Cyber CUE - Certified User Expert · XM Cyber
 - XM Cyber CSP - Certified Sales Professional · XM Cyber
 - FinOps Certified Practitioner · The Linux Foundation
-- You, Me and Microsoft AI Acceleration Day - Participant · Microsoft
 - Microsoft Certified: Azure Administrator Associate · Microsoft
 - AWS Certified Cloud Practitioner · Amazon Web Services
 - The Open Group Certified: TOGAF® 9 Foundation

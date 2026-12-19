@@ -1,14 +1,14 @@
 const employerBrands = [
-  { match: 'Fujitsu', slug: 'fujitsu', initials: 'F' },
-  { match: 'Desjardins', initials: 'D' },
-  { match: 'Cortex', initials: 'CGH' },
-  { match: 'Lumenpulse', initials: 'LP' },
-  { match: 'CA Technologies', initials: 'CA' },
-  { match: 'Sopra HR Software', initials: 'S' },
-  { match: 'Orange Business Services', slug: 'orange', initials: 'O' },
-  { match: 'Dell Technologies', slug: 'dell', initials: 'D' },
+  { match: 'Fujitsu', slug: 'fujitsu-color', initials: 'F' },
+  { match: 'Desjardins', slug: 'desjardins', initials: 'D' },
+  { match: 'Cortex', slug: 'cortex', extension: 'png', initials: 'CGH' },
+  { match: 'Lumenpulse', slug: 'lumen', initials: 'LP' },
+  { match: 'CA Technologies', slug: 'ca', initials: 'CA' },
+  { match: 'Sopra HR Software', slug: 'sopra', initials: 'S' },
+  { match: 'Orange Business Services', slug: 'orange-business', initials: 'O' },
+  { match: 'Dell Technologies', slug: 'dell-technologies', initials: 'D' },
   { match: 'Printing & Packaging Solutions', initials: 'P&P' },
-  { match: 'Groupe Beneteau', initials: 'B' },
+  { match: 'Groupe Beneteau', slug: 'beneteau', initials: 'B' },
 ]
 
 export function employerBrand(company) {

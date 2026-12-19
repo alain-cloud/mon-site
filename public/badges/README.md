@@ -18,3 +18,7 @@ Issuer artwork and trademarks belong to their respective owners. The two CC-VAD 
 - [azure-sa](https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/) · [image](https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-expert-badge.svg)
 - [azure-admin](https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/) · [image](https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-associate-badge.svg)
 - [exin](https://www.exin.com/itil/) · [image](https://www.exin.com/app/uploads/2022/06/Logo-EXIN-colored.png)
+
+- [AI Transformation Leader](https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/) · [image](https://learn.microsoft.com/en-us/media/learn/certification/badges/ai-transformation-leader.svg)
+- Microsoft Learn uses the existing Expert and Associate artwork for DevOps Engineer and Azure AI Apps and Agents Developer respectively.
+- Claude Certified Architect - Associate uses the Anthropic mark pending confirmation of the badge.

@@ -1,5 +1,8 @@
 // Public issuer pages describe credentials, not personal verification records.
 const badges = new Map([
+  ['Microsoft Certified: DevOps Engineer Expert · Microsoft', { file: 'azure-sa.svg', source: 'https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer/' }],
+  ['Microsoft Certified: AI Transformation Leader · Microsoft', { file: 'ai-leader.svg', source: 'https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/' }],
+  ['Microsoft Certified: Azure AI Apps and Agents Developer Associate · Microsoft', { file: 'azure-admin.svg', source: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/' }],
   ['Claude Certified Architect - Professional · Anthropic', { file: 'claude.png', source: 'https://www.credly.com/org/anthropic/badge/claude-certified-architect-professional' }],
   ['Microsoft Certified: Azure Solutions Architect Expert · Microsoft', { file: 'azure-sa.svg', source: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/' }],
   ['XM Cyber CUE - Certified User Expert · XM Cyber', { file: 'cue.png', source: 'https://www.credly.com/org/xm-cyber/badge/xm-cyber-cue-certified-user-expert' }],
