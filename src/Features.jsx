@@ -76,7 +76,9 @@ export function Gallery({t,l}) {
       return <div className="cert-item" key={cert}>
         {badge ? <a className="credential" href={badge.source} target="_blank" rel="noopener noreferrer">
           <img loading="lazy" decoding="async" width="104" height="104" src={'/badges/'+badge.file} alt=""/>
-          <bdi>{cert} <span aria-hidden="true">↗</span></bdi>
+          <bdi>{cert.split(/(\(CCAR-P\))/).map(part =>
+            part === '(CCAR-P)' ? <span className="credential-code" key={part}>{part}</span> : part
+          )} <span aria-hidden="true">↗</span></bdi>
         </a> : <><BrandLogo {...certificationBrand(cert)} className="cert-brand-logo"/><bdi>{cert}</bdi></>}
       </div>
     })}</div>

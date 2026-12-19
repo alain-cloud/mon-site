@@ -52,6 +52,7 @@ for (const lang of langs) test(lang + ' — static page, links, CV and profile s
   assert.equal((page.match(/class="credential"/g) || []).length,20)
   assert.ok(!page.includes('You, Me and Microsoft'))
   for (const cert of ['DevOps Engineer Expert','AI Transformation Leader','Azure AI Apps and Agents Developer Associate','Claude Certified Architect – Foundations (CCAR-F)','Claude Certified Architect – Professional (CCAR-P)']) assert.ok(profile.certs.some(name=>name.includes(cert)))
+  assert.ok(page.includes('<span class="credential-code">(CCAR-P)</span>'))
   assert.ok(page.includes('href="https://claude-certified-architect.com/"'))
   assert.equal((page.match(/class="brand-logo employer-brand-logo [^"]*"[^>]*><img/g)||[]).length,10)
   for (const [,file] of page.matchAll(/src="(\/badges\/[^"]+)"/g)) assert.ok((await readFile("dist"+file)).length>100)

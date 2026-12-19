@@ -115,7 +115,8 @@ body:has(dialog[open]) {overflow:hidden}
 .credential {display:flex;flex-direction:column;align-items:center;gap:12px;color:inherit;text-decoration:none}
 .credential img,.gallery .cert-brand-logo {width:104px;height:104px;object-fit:contain;background:white;padding:5px;border-radius:14px}
 .gallery .cert-brand-logo img {width:62px;height:62px;object-fit:contain}
-.credential span {color:var(--electric)}
+.credential span[aria-hidden] {color:var(--electric)}
+.credential-code {white-space:nowrap}
 .credential:hover bdi,.credential:focus-visible bdi {text-decoration:underline;text-underline-offset:3px}
 
 .education ul {list-style:none;padding:0;margin:0}
