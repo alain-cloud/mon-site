@@ -1,4 +1,4 @@
-const headings = { fr: 'Études de cas', en: 'Case studies', es: 'Casos prácticos', ar: 'دراسات حالة' }
+const headings = { fr: 'Études de cas', en: 'Case studies', ar: 'دراسات حالة' }
 
 export default function Cases({ t, language }) {
   const projects = t.projectGroups.flatMap(group => group.projects)

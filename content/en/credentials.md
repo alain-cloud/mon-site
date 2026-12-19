@@ -41,7 +41,6 @@ recognitionLabel: RECOGNITION
 - Arabic · Native or bilingual
 - English · Native or bilingual
 - French · Native or bilingual
-- Spanish · Limited working proficiency
 
 ## Recognition
 - Regional Fujitsu Distinguished Engineer (RFDE)

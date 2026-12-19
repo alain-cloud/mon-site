@@ -1,6 +1,6 @@
 # Modifier le portfolio
 
-Les contenus visibles sont dans `content/fr/`, `content/en/`, `content/es/` et `content/ar/`. Chaque dossier contient les mêmes neuf fichiers : `profile.md`, `impact.md`, `expertise.md`, `community.md`, `experience.md`, `fujitsu-projects.md`, `career-projects.md`, `credentials.md` et `contact.md`.
+Les contenus visibles sont dans `content/fr/`, `content/en/` et `content/ar/`. Chaque dossier contient les mêmes neuf fichiers : `profile.md`, `impact.md`, `expertise.md`, `community.md`, `experience.md`, `fujitsu-projects.md`, `career-projects.md`, `credentials.md` et `contact.md`.
 
 1. Ouvrir le fichier de la langue à modifier dans VS Code.
 2. Modifier les valeurs de l’en-tête entre les deux lignes `---`, ou le texte sous les titres `##`.

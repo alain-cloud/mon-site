@@ -78,7 +78,7 @@ export default function App({ language, t }) {
         </nav>
         <div className="top-actions">
           <div className="language-switch" role="group" aria-label={t.languageSelection}>
-            {['fr', 'en', 'es', 'ar'].map((code, index) => <span className="language-option" key={code}><a href={`/${code}/`} hrefLang={code} lang={code} className={language === code ? 'active' : ''} aria-current={language === code ? 'page' : undefined} onClick={() => { try { localStorage.setItem('language', code) } catch { /* storage disabled */ } }}>{code.toUpperCase()}</a>{index < 3 && <i>/</i>}</span>)}
+            {['fr', 'en', 'ar'].map((code, index, codes) => <span className="language-option" key={code}><a href={`/${code}/`} hrefLang={code} lang={code} className={language === code ? 'active' : ''} aria-current={language === code ? 'page' : undefined} onClick={() => { try { localStorage.setItem('language', code) } catch { /* storage disabled */ } }}>{code.toUpperCase()}</a>{index < codes.length - 1 && <i>/</i>}</span>)}
           </div>
           <Theme label={l[0]}/>
           <button className="chat-icon" aria-label={t.assistantTitle} aria-expanded={assistantOpen}

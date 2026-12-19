@@ -1,6 +1,6 @@
 # Alaeddine Najjar — Cloud Architecture Portfolio
 
-A multilingual professional portfolio in English, French, Spanish, and Arabic. It presents technology leadership, cloud and enterprise architecture, selected technical work, career history, credentials, and contact options. The site is a static React application built with Vite and deployed to GitHub Pages.
+A multilingual professional portfolio in English, French, and Arabic. It presents technology leadership, cloud and enterprise architecture, selected technical work, career history, credentials, and contact options. The site is a static React application built with Vite and deployed to GitHub Pages.
 
 ## Requirements
 
@@ -29,7 +29,7 @@ The production output is generated in `dist/`; it is not committed. `npm run pre
 
 ## Repository structure
 
-- `content/{en,fr,es,ar}/` — localized profile, impact, expertise, community, experience, projects, credentials, and contact content.
+- `content/{en,fr,ar}/` — localized profile, impact, expertise, community, experience, projects, credentials, and contact content.
 - `src/App.jsx` — page composition, language selection, CV links, and interactions.
 - `src/contentUtils.js` — Markdown/front-matter parsing for the portfolio.
 - `public/logos/` — locally stored employer and credential marks.
@@ -39,13 +39,13 @@ The production output is generated in `dist/`; it is not committed. `npm run pre
 
 ## Updating content
 
-Edit the matching Markdown file in each `content/<language>/` directory and preserve its front matter and section structure. `content/README.md` documents the current authoring conventions, anonymization rules, and local assistant behavior. Review all four language versions before publishing a factual or career-history change.
+Edit the matching Markdown file in each `content/<language>/` directory and preserve its front matter and section structure. `content/README.md` documents the current authoring conventions, anonymization rules, and local assistant behavior. Review all three language versions before publishing a factual or career-history change.
 
 The featured architecture articles and their sample repositories are linked from the blog at `https://blog.alaeddinenajjar.com`. They are labeled as reference architectures or technical demonstrations, not as client engagements.
 
 ## Localized pages and CVs
 
-Run `npm run check` to validate the production pages. The build renders localized HTML and generates the sitemap for the four language paths. The root defaults to English and remembers explicit language selections when storage is available. Replace the corresponding file in `public/cv/` whenever a CV changes. Markdown edits do not regenerate PDFs.
+Run `npm run check` to validate the production pages. The build renders localized HTML and generates the sitemap for the three language paths. The root defaults to English and remembers explicit language selections when storage is available. Replace the corresponding file in `public/cv/` whenever a CV changes. Markdown edits do not regenerate PDFs.
 
 The recruiter assistant uses fixed topic rules and inverse document frequency to rank excerpts from the selected language. It runs entirely in the browser.
 

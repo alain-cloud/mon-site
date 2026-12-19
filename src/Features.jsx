@@ -32,7 +32,7 @@ export function Preview({language,t,cv}) {
   const dialog = useRef(null)
   const [page,setPage] = useState(0)
   const l = labels[language]
-  const count = {en:8,fr:8,es:7,ar:7}[language]
+  const count = {en:8,fr:8,ar:7}[language]
   function go(n) {
     setPage(n)
     dialog.current.querySelector('.paper').scrollTop = 0

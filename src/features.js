@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 export const labels = {
   fr: ['Mode sombre','Aperçu du CV','Toutes','Leadership et résultats commerciaux','Direction','Développement commercial','Architecture','Finances','Comparer une offre','Collez la description du poste','Compétences citées dans les deux textes','Termes absents du profil','Historique','Effacer','Précédente','Suivante','Aucun terme reconnu','Choisir une entreprise'],
   en: ['Dark mode','Preview CV','All','Leadership and business impact','Leadership','Business development','Architecture','Financial impact','Compare a job','Paste the job description','Skills mentioned in both texts','Terms absent from the profile','History','Clear','Previous','Next','No recognized terms','Choose an employer'],
-  es: ['Modo oscuro','Ver CV','Todas','Liderazgo y resultados comerciales','Liderazgo','Desarrollo comercial','Arquitectura','Finanzas','Comparar oferta','Pega la descripción del puesto','Competencias en ambos textos','Términos ausentes del perfil','Historial','Borrar','Anterior','Siguiente','Sin términos reconocidos','Elegir empresa'],
   ar: ['الوضع الداكن','معاينة السيرة الذاتية','الكل','القيادة والأثر التجاري','القيادة','تطوير الأعمال','الهندسة','الأثر المالي','مقارنة عرض عمل','ألصق وصف الوظيفة','مهارات مذكورة في النصين','مصطلحات غير واردة في الملف','السجل','مسح','السابقة','التالية','لم يتم التعرف على أي مصطلح','اختر جهة العمل']
 }
 

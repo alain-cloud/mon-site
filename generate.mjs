@@ -3,7 +3,7 @@ import { render } from './dist-ssr/render.js'
 
 const template = await readFile('dist/index.html','utf8')
 const origin = 'https://alaeddinenajjar.com/'
-const languages = ['en','fr','es','ar']
+const languages = ['en','fr','ar']
 const escape = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const alternates = [...languages,'x-default'].map(lang =>
   `<link rel="alternate" hreflang="${lang}" href="${origin}${lang === 'x-default' ? 'en' : lang}/" />`).join('\n')

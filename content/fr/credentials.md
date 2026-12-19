@@ -41,7 +41,6 @@ recognitionLabel: DISTINCTION
 - Arabe · Langue maternelle ou bilingue
 - Anglais · Langue maternelle ou bilingue
 - Français · Langue maternelle ou bilingue
-- Espagnol · Compétence professionnelle limitée
 
 ## Distinction
 - Regional Fujitsu Distinguished Engineer (RFDE)

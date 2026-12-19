@@ -31,7 +31,6 @@ function loadContent(language) {
   const credentialHeadings = {
     en: ['Education', 'Languages', 'Recognition'],
     fr: ['Formation', 'Langues', 'Distinction'],
-    es: ['Formación', 'Idiomas', 'Reconocimientos'],
     ar: ['التعليم', 'اللغات', 'التقدير'],
   }
   const [educationHeading, languagesHeading, recognitionHeading] = credentialHeadings[language]
@@ -107,25 +106,6 @@ const copy = {
     cv: 'Télécharger le CV',
     backTop: 'Retour en haut ↑',
   },
-  es: {
-    backTop: "Volver arriba ↑",
-    nav: ['Perfil', 'Especialidad', 'Arquitectura', 'Comunidad', 'Experiencia', 'Certificaciones', 'Contacto'],
-    skipToContent: 'Saltar al contenido',
-    blogLabel: 'Blog',
-    workEyebrow: 'ARQUITECTURAS DE REFERENCIA Y DEMOSTRACIONES',
-    workTitle: 'Decisiones de arquitectura aplicadas.',
-    workIntro: 'Cinco recorridos técnicos con notas de implementación y ejemplos complementarios. Son arquitecturas de referencia y demostraciones, no proyectos de clientes presentados como realizados.',
-    workType: 'ARQUITECTURA DE REFERENCIA · DEMOSTRACIÓN',
-    workArticleLabel: 'Leer el artículo',
-    workExampleLabel: 'Ver ejemplo en GitHub',
-    workAdrLabel: 'Consultar las decisiones de arquitectura',
-    mainNav: 'Navegación principal', languageSelection: 'Selección de idioma', cv: 'Descargar CV',
-    assistantTitle: 'Asistente para selección', assistantClose: 'Cerrar', assistantPrompt: 'Busca en mi perfil. Tu pregunta se queda en esta pestaña.',
-    topics: ['Puesto actual', 'Ahorros', 'Certificaciones', 'Idiomas'],
-    noMatch: 'No hay coincidencias. Elige un tema o escríbeme.',
-    assistantPlaceholder: 'Tu pregunta…', assistantSend: 'Enviar', assistantAsk: 'Preguntar',
-
-  },
   ar: {
     backTop: "العودة إلى الأعلى ↑",
     nav: ['نبذة', 'الخبرة', 'الهندسة المعمارية', 'المجتمع', 'المسيرة المهنية', 'الشهادات', 'التواصل'],
@@ -154,7 +134,6 @@ const featuredWork = [
     description: {
       en: 'A governed Azure platform blueprint covering management groups, policy, federated CI identity, remote state, and safe promotion. The linked Terraform is an audit-only learning sample, not a complete landing zone.',
       fr: 'Une architecture de plateforme Azure gouvernée : groupes de gestion, stratégies, identité fédérée pour la CI, état distant et promotion contrôlée. Le Terraform lié est un exemple pédagogique en mode audit, pas une landing zone complète.',
-      es: 'Una arquitectura de plataforma Azure gobernada: grupos de administración, directivas, identidad federada para CI, estado remoto y promoción segura. El Terraform enlazado es una muestra educativa de auditoría, no una landing zone completa.',
       ar: 'مرجع لمنصة Azure محكومة يشمل مجموعات الإدارة والسياسات وهوية CI الاتحادية والحالة البعيدة والترقية الآمنة. مثال Terraform المرتبط تعليمي للتدقيق فقط وليس منطقة هبوط كاملة.',
     },
     article: 'https://blog.alaeddinenajjar.com/architecture/azure/2026/11/19/building-azure-landing-zone-terraform/',
@@ -165,7 +144,6 @@ const featuredWork = [
     description: {
       en: 'An evidence-first process to find idle resources, verify owners, prioritize reversible cleanup, and measure outcomes with Azure inventory and cost data.',
       fr: 'Une démarche fondée sur les preuves pour repérer les ressources inutilisées, valider leurs propriétaires, prioriser un nettoyage réversible et mesurer les résultats.',
-      es: 'Un proceso basado en evidencias para detectar recursos inactivos, confirmar responsables, priorizar una limpieza reversible y medir los resultados.',
       ar: 'منهج قائم على الأدلة لاكتشاف الموارد الخاملة والتحقق من مالكيها وترتيب عمليات تنظيف قابلة للتراجع وقياس النتائج.',
     },
     article: 'https://blog.alaeddinenajjar.com/finops/azure/2026/11/19/azure-finops-find-remove-wasted-resources/',
@@ -176,7 +154,6 @@ const featuredWork = [
     description: {
       en: 'A service-oriented recovery design tying RTO and RPO to dependencies, identity, network, data protection, operations, and tested failback.',
       fr: 'Une stratégie de reprise orientée services, reliant RTO et RPO aux dépendances, à l’identité, au réseau, à la protection des données, aux opérations et au retour testé.',
-      es: 'Un diseño de recuperación orientado a servicios que relaciona RTO y RPO con dependencias, identidad, red, protección de datos, operaciones y retorno probado.',
       ar: 'تصميم للتعافي يربط أهداف RTO وRPO بالتبعيات والهوية والشبكة وحماية البيانات والعمليات واختبار العودة.',
     },
     article: 'https://blog.alaeddinenajjar.com/reliability/azure/2026/11/19/designing-enterprise-disaster-recovery-azure/',
@@ -187,7 +164,6 @@ const featuredWork = [
     description: {
       en: 'A gradual migration pattern from broad VPN trust to application-specific access based on identity, device posture, segmentation, telemetry, and rollback.',
       fr: 'Un parcours de migration progressif du VPN à large périmètre vers des accès par application fondés sur l’identité, la posture des appareils, la segmentation, la télémétrie et le retour arrière.',
-      es: 'Una migración gradual desde la confianza amplia de VPN hacia accesos por aplicación basados en identidad, estado del dispositivo, segmentación, telemetría y reversión.',
       ar: 'مسار تدريجي للانتقال من الثقة الواسعة عبر VPN إلى وصول خاص بالتطبيقات يعتمد على الهوية وحالة الجهاز والتقسيم والقياس وإمكانية التراجع.',
     },
     article: 'https://blog.alaeddinenajjar.com/security/identity/2026/11/19/zero-trust-from-vpn-to-ztna/',
@@ -198,7 +174,6 @@ const featuredWork = [
     description: {
       en: 'A human-governed workflow for AI-assisted cloud engineering with explicit context boundaries, secret protection, code review, and executable validation.',
       fr: 'Un flux de travail encadré par l’humain pour l’ingénierie cloud assistée par IA : contexte maîtrisé, protection des secrets, revue du code et validations exécutables.',
-      es: 'Un flujo de ingeniería cloud asistido por IA y supervisado por personas: contexto delimitado, protección de secretos, revisión de código y validaciones ejecutables.',
       ar: 'سير عمل لهندسة السحابة بمساعدة الذكاء الاصطناعي وتحت إشراف بشري، مع ضبط السياق وحماية الأسرار ومراجعة الشيفرة والتحقق القابل للتنفيذ.',
     },
     article: 'https://blog.alaeddinenajjar.com/engineering/cloud/2026/11/19/my-ai-assisted-cloud-engineering-workflow/',

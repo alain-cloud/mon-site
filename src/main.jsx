@@ -4,11 +4,11 @@ import App from './App.jsx'
 
 const root = document.getElementById('root')
 const code = location.pathname.split('/')[1]
-const language = ['en','fr','es','ar'].includes(code) ? code : 'en'
+const language = ['en','fr','ar'].includes(code) ? code : 'en'
 if (location.pathname === '/') {
   try {
     const saved = localStorage.getItem('language')
-    if (['en','fr','es','ar'].includes(saved)) location.replace('/' + saved + '/' + location.search + location.hash)
+    if (['en','fr','ar'].includes(saved)) location.replace('/' + saved + '/' + location.search + location.hash)
   } catch { /* Browser storage is optional. */ }
 }
 if (import.meta.env.DEV) {
