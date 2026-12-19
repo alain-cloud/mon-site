@@ -4,7 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises'
 import {launch} from 'chrome-launcher'
 import lighthouse from 'lighthouse'
 const server=await preview({preview:{host:'127.0.0.1',port:4193,strictPort:true}})
-const chrome=await launch({chromePath:chromium.executablePath(),chromeFlags:['--headless','--disable-dev-shm-usage']})
+const chrome=await launch({chromePath:process.env.GITHUB_ACTIONS ? '/usr/bin/google-chrome' : chromium.executablePath(),chromeFlags:['--headless','--disable-dev-shm-usage']})
 try{
   await mkdir('reports',{recursive:true})
   for(const path of ['fr','fr/recruteurs']){
