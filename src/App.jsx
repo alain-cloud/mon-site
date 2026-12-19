@@ -1,5 +1,3 @@
-import {routes,strings} from './locales.js'
-import {Journey,Matrix,Compare,ContactCard,Reading,Questions,Presentation} from './Portfolio.jsx'
 import Cloud from './Cloud.jsx'
 import { useEffect, useState } from 'react'
 import './App.css'
@@ -7,23 +5,21 @@ import { ProjectDetails, BrandLogo } from './Experience.jsx'
 import { labels, useMotion } from './features.js'
 import { Theme, Preview, Leadership, Gallery } from './Features.jsx'
 import './modern.css'
-import { sourceLinks, searchProfile } from './search.js'
+import { compareJob, searchProfile } from './search.js'
 import { employerBrand } from './brands.js'
 import Cases from './Cases.jsx'
 
 const sectionIds = ['about', 'expertise', 'architecture', 'community', 'experience', 'credentials', 'contact']
 
-export default function App({ language, t, hub=false }) {
+export default function App({ language, t }) {
   useMotion()
   const l = labels[language]
   const [menu,setMenu] = useState(false)
   const [history,setHistory] = useState([])
-  const s = strings(language)
-  const home = hub ? '/'+language+'/' : ''
-  const hubPath = '/'+language+'/'+routes[language]+'/'
-  const kit = {s,l,t,home,language}
+  const [offer,setOffer] = useState('')
+  const [comparison,setComparison] = useState(null)
   const cv = '/cv/Alaeddine-Najjar-CV-' + language.toUpperCase() + '.pdf'
-  const url = 'https://alaeddinenajjar.com' + (hub ? hubPath : '/'+language+'/')
+  const url = 'https://alaeddinenajjar.com/' + language + '/'
   const [assistantOpen, setAssistantOpen] = useState(false)
   const [question, setQuestion] = useState('')
   const [assistantAnswer, setAssistantAnswer] = useState('')
@@ -35,7 +31,6 @@ export default function App({ language, t, hub=false }) {
   }
   const [linkCopied, setLinkCopied] = useState(false)
   const [activeSection, setActiveSection] = useState('about')
-  const prompt = {about:s.location,experience:t.jobs[0].company.split(' · ')[0],credentials:t.topics[2]+' Azure',expertise:'FinOps',architecture:'Azure',community:s.languages,contact:'Contact'}[activeSection]
   const copyPortfolioLink = async () => {
     try {
       await navigator.clipboard.writeText(url)
@@ -58,19 +53,11 @@ export default function App({ language, t, hub=false }) {
         setActiveSection((previous) => previous === current ? previous : current)
       })
     }
-    const revealJob = () => {
-      if(!/^#job-\d+$/.test(location.hash)) return
-      const detail = document.getElementById(location.hash.slice(1))?.querySelector('details')
-      if(detail) detail.open=true
-    }
-    revealJob()
-    window.addEventListener('hashchange',revealJob)
     updateActiveSection()
     window.addEventListener('scroll', updateActiveSection, { passive: true })
     window.addEventListener('resize', updateActiveSection)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('hashchange',revealJob)
       window.removeEventListener('scroll', updateActiveSection)
       window.removeEventListener('resize', updateActiveSection)
     }
@@ -85,12 +72,12 @@ export default function App({ language, t, hub=false }) {
         <a className="wordmark" href="#top"><img src="/favicon.svg" width="32" height="32" alt="AN · Alaeddine Najjar" /></a>
         <button className="hamburger" aria-controls="navigation" aria-expanded={menu} aria-label={t.mainNav} onClick={()=>{setMenu(!menu);setAssistantOpen(false)}}>{menu?'×':'☰'}</button>
         <nav id="navigation" className={'nav-links'+(menu?' expanded':'')} onClick={()=>setMenu(false)} aria-label={t.mainNav}>
-          {t.nav.map((label, index) => <a key={label} className={activeSection === sectionIds[index] ? 'active' : ''} aria-current={activeSection === sectionIds[index] ? 'location' : undefined} href={home+'#'+sectionIds[index]}>{label}</a>)}
+          {t.nav.map((label, index) => <a key={label} className={activeSection === sectionIds[index] ? 'active' : ''} aria-current={activeSection === sectionIds[index] ? 'location' : undefined} href={`#${sectionIds[index]}`}>{label}</a>)}
           <a href="https://blog.alaeddinenajjar.com" rel="noopener noreferrer">{t.blogLabel}</a>
         </nav>
         <div className="top-actions">
           <div className="language-switch" role="group" aria-label={t.languageSelection}>
-            {['fr', 'en', 'es', 'ar'].map((code, index) => <span className="language-option" key={code}><a href={'/'+code+'/'+(hub ? routes[code]+'/' : '')} hrefLang={code} lang={code} className={language === code ? 'active' : ''} aria-current={language === code ? 'page' : undefined} onClick={() => { try { localStorage.setItem('language', code) } catch { /* storage disabled */ } }}>{code.toUpperCase()}</a>{index < 3 && <i>/</i>}</span>)}
+            {['fr', 'en', 'es', 'ar'].map((code, index) => <span className="language-option" key={code}><a href={`/${code}/`} hrefLang={code} lang={code} className={language === code ? 'active' : ''} aria-current={language === code ? 'page' : undefined} onClick={() => { try { localStorage.setItem('language', code) } catch { /* storage disabled */ } }}>{code.toUpperCase()}</a>{index < 3 && <i>/</i>}</span>)}
           </div>
           <Theme label={l[0]}/>
           <button className="chat-icon" aria-label={t.assistantTitle} aria-expanded={assistantOpen}
@@ -105,24 +92,19 @@ export default function App({ language, t, hub=false }) {
 
       <section className="hero section-wrap" id="about">
         <div className="hero-copy">
-          {hub && <p className="hub-label">{s.hub}</p>}
           <h1 className="hero-name">{language === 'ar' ? <>علاء الدين <span>النّجار</span></> : <>Alaeddine <span>Najjar</span></>}</h1>
           <h2>{t.heroLead} <em>{t.heroAccent}</em></h2>
           <p className="hero-intro">{t.intro}</p>
           <div className="hero-actions">
-            <a className="button button-dark" href={hub?'#match':'#experience'}>{hub?l[8]:t.cta}<span>↘</span></a>
+            <a className="button button-dark" href="#experience">{t.cta}<span>↘</span></a>
             <Preview language={language} t={t} cv={cv}/>
             <a className="text-link" href={cv} download>{t.cv}<span>↓</span></a>
-          </div>
-          <div className="quick">
-            <a href={hub?home:hubPath}>{hub?s.full:s.hub} ↗</a>
-            <Presentation {...kit}/>
           </div>
         </div>
         <Cloud />
       </section>
 
-      <section id="outcomes" className="metrics section-wrap" aria-label={t.impactLabel}>
+      <section className="metrics section-wrap" aria-label={t.impactLabel}>
         {[[t.years, t.yearsLabel], ...t.impacts.slice(0, 3)].map(([value, label]) =>
           <article key={value}>
             <strong><span className="spoken">{value}</span><bdi aria-hidden="true" dir={/[أ-ي]/.test(value) ? 'rtl' : 'ltr'}>{value}</bdi></strong>
@@ -131,7 +113,6 @@ export default function App({ language, t, hub=false }) {
         )}
       </section>
 
-      {hub && <section id="match" className="section-wrap block match"><h2>{s.compare}</h2><p>{t.assistantPrompt}</p><Compare {...kit}/></section>}
       <Leadership t={t} l={l}/>
       <section id="impact" className="impact-section section-wrap" aria-labelledby="impact-title">
         <div className="section-heading impact-heading">
@@ -148,10 +129,7 @@ export default function App({ language, t, hub=false }) {
         </div>
       </section>
 
-      <Matrix {...kit}/>
-      <Journey {...kit}/>
-      <Cases {...kit}/>
-      {!hub && <>
+      <Cases t={t} language={language} />
       <section className="expertise-section section-wrap" id="expertise">
         <div className="section-heading"><p className="eyebrow">{t.expertiseEyebrow}</p><h2>{t.expertiseTitle}</h2><p className="section-intro">{t.expertiseIntro}</p></div>
         <div className="expertise-list">{t.expertise.map(([number, title, text]) => <article className="expertise-row" key={number}><span className="row-number">{number}</span><h3>{title}</h3><p>{text}</p><span className="row-arrow">↗</span></article>)}</div>
@@ -171,7 +149,6 @@ export default function App({ language, t, hub=false }) {
         <p className="work-records-link"><a href="https://blog.alaeddinenajjar.com/architecture-decisions/" target="_blank" rel="noopener noreferrer">{t.workAdrLabel}<span aria-hidden="true">↗</span></a></p>
       </section>
 
-      <Reading {...kit}/>
       <section className="community-section section-wrap" id="community">
         <div className="section-heading"><p className="eyebrow">{t.communityEyebrow}</p><h2>{t.communityTitle}</h2><p className="section-intro">{t.communityIntro}</p></div>
         <a className="community-article" href={t.articleUrl} target="_blank" rel="noreferrer">
@@ -217,14 +194,11 @@ export default function App({ language, t, hub=false }) {
         </div>
       </section>
 
-      </>}
       <section className="credentials-section section-wrap" id="credentials">
         <div className="section-heading"><p className="eyebrow">{t.credentialsEyebrow}</p><h2>{t.credentialsTitle}</h2><p className="section-intro">{t.credentialsIntro}</p></div>
         <div className="credentials-grid"><Gallery t={t} l={l}/><div className="detail-cards"><article><p className="eyebrow">{t.education}</p><p className="detail-copy">{t.educationText.split('\n').map((line) => <span key={line}>{line}</span>)}</p></article><article><p className="eyebrow">{t.languages}</p><p className="detail-copy">{t.languageText.split('\n').map((line) => <span key={line}>{line}</span>)}</p></article><article><p className="eyebrow">{t.recognition}</p><p className="detail-copy">{t.recognitionText}</p></article></div></div>
       </section>
 
-      <Questions {...kit}/>
-      <ContactCard {...kit}/>
       <section className="closing-section section-wrap" id="contact">
         <div className="closing-copy">
           <p className="eyebrow">{t.closingEyebrow}</p><h2>{t.closingTitle}</h2><p>{t.closingText}</p>
@@ -247,7 +221,7 @@ export default function App({ language, t, hub=false }) {
           </div>
           <p>{t.assistantPrompt}</p>
           <div className="assistant-topics">
-            {[prompt,...t.topics, ...(/azure|aws|finops/i.test(history.at(-1)?.text || '') ? [t.topics[2]+' '+history.at(-1).text.match(/azure|aws|finops/i)[0].toUpperCase()] : [])].filter(topic=>topic!==history.at(-1)?.text).map(topic => <button key={topic} type="button" onClick={() => askAssistant(topic)}>{topic}</button>)}
+            {[...t.topics, ...(/azure|aws|finops/i.test(history.at(-1)?.text || '') ? [t.topics[2]+' '+history.at(-1).text.match(/azure|aws|finops/i)[0].toUpperCase()] : [])].filter(topic=>topic!==history.at(-1)?.text).map(topic => <button key={topic} type="button" onClick={() => askAssistant(topic)}>{topic}</button>)}
           </div>
           <form onSubmit={event => { event.preventDefault(); askAssistant(question) }}>
             <input aria-label={t.assistantPlaceholder} autoFocus value={question}
@@ -257,14 +231,17 @@ export default function App({ language, t, hub=false }) {
           </form>
           <div role="status">{assistantAnswer && <p className="assistant-answer">{assistantAnswer}</p>}</div>
           {assistantAnswer && <div className="jump">
-            {sourceLinks(t,assistantAnswer).map(({id,title})=><a href={home+'#'+id} key={id} onClick={()=>setAssistantOpen(false)}>{title} ↗</a>)}
+            {['expertise','experience','credentials'].map(id=><a href={'#'+id} key={id} onClick={()=>setAssistantOpen(false)}>{t.nav[sectionIds.indexOf(id)]} ↗</a>)}
           </div>}
           {history.length>0 && <details className="history"><summary>{l[12]} ({history.length})</summary>
             {history.map(({text,answer},i)=><article key={i}><strong>{text}</strong><p>{answer}</p></article>)}
             <button onClick={()=>{setHistory([]);setAssistantAnswer('')}}>{l[13]}</button>
           </details>}
-          <details className="history"><summary>{l[8]}</summary>
-            <Compare {...kit}/>
+          <details className="compare"><summary>{l[8]}</summary>
+            <textarea maxLength={12000} placeholder={l[9]} aria-label={l[9]} value={offer} onChange={e=>{setOffer(e.target.value);setComparison(null)}}/>
+            <button disabled={!offer.trim()} onClick={()=>setComparison(compareJob(t,offer))}>{l[8]}</button>
+            <button onClick={()=>{setOffer('');setComparison(null)}}>{l[13]}</button>
+            {comparison && <div role="status">{comparison.flat().length ? comparison.map((items,i)=><p key={i}><strong>{l[10+i]}</strong><br/>{items.join(' · ') || '—'}</p>) : l[16]}</div>}
           </details>
           <div className="assistant-links">
             <a href={cv} download>{t.cv}</a>

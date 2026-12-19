@@ -4,7 +4,7 @@ A multilingual professional portfolio in English, French, Spanish, and Arabic. I
 
 ## Requirements
 
-- Node.js 22.19 or newer (the required version is recorded in `.nvmrc`)
+- Node.js 22.12 or newer (the required version is recorded in `.nvmrc`)
 - npm
 
 ## Local development
@@ -67,13 +67,3 @@ After replacing a CV, regenerate its previews with Poppler, for example
 `pdftoppm -scale-to 1600 -png public/cv/Alaeddine-Najjar-CV-FR.pdf public/previews/fr`.
 Check page counts in the preview component and page tests if pagination changes.
 The viewer loads only the current page. The assistant retains up to five questions in component memory. Job comparison matches a fixed vocabulary against the profile and does not evaluate candidate suitability. Only theme and language preferences use browser storage.
-
-## Recruiter pages and automation
-
-The localized profiles link to `/fr/recruteurs/`, `/en/recruiters/`, `/es/reclutadores/` and `/ar/recruiters/`. Run `npm run check` to build and check all eight pages and local links. The QR codes point to the public localized portfolios. The vCards use the existing public email address. Map markers represent the three countries, with Montréal used for Canada. Geography uses Natural Earth via world-atlas.
-
-- `npm run blog` updates the three latest English posts from the Atom feed. A failed fetch keeps the checked-in snapshot. The Pages workflow refreshes it daily and on deployment.
-- `npx playwright install chromium firefox webkit` installs the browser binaries for `npm run e2e`.
-- After changing the headline or illustration, run `npm run build && npm run share && npm run check` to refresh and package the four 1200×630 sharing images.
-- `npm run audit:pages` writes local Lighthouse reports for the French profile and recruiter page to reports/. The scheduled external link check flags responses needing review, including sites that reject HEAD requests.
-- The skills comparison matches an explicit vocabulary. The export only contains matching terms, source labels and terms to confirm. The offer itself stays in the current page.
