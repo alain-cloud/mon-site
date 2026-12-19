@@ -9,7 +9,7 @@ recognitionLabel: RECOGNITION
 ---
 ## Certifications
 - Claude Certified Architect - Professional · Anthropic
-- Claude Certified Architect - Associate · Anthropic
+- Claude Certified Architect – Foundations (CCAR-F) · Anthropic
 - Microsoft Certified: DevOps Engineer Expert · Microsoft
 - Microsoft Certified: AI Transformation Leader · Microsoft
 - Microsoft Certified: Azure AI Apps and Agents Developer Associate · Microsoft

@@ -44,7 +44,7 @@ Supervisé aplicaciones de facturación e inteligencia de negocio en un entorno 
 **Especialista técnico** (abr. — nov. 2009)
 Investigué y documenté fallos de hardware y software en servidores Dell. Hice seguimiento de las solicitudes hasta su resolución, derivé los casos complejos a especialistas de nivel superior y mantuve informados a clientes y socios.
 
-## Printing & Packaging Solutions · Túnez
+## Manzini Communication · Túnez
 2008 — 2009
 **Analista de sistemas técnicos** (mar. 2008 — mar. 2009)
 Supervisé servidores y aplicaciones con SCOM y Nagios. Ante incidencias en producción, diagnosticaba las anomalías y trabajaba para restablecer el servicio dentro de los plazos acordados. Derivaba las incidencias graves al soporte de segundo nivel y mantenía actualizada la documentación de los sistemas.

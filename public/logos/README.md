@@ -16,4 +16,4 @@ Employer wordmarks
 - [Dell Technologies](https://commons.wikimedia.org/wiki/File:Dell_Technologies_logo.svg)
 - [Groupe Beneteau](https://www.beneteau-group.com/wp-content/themes/super/layoutImg/logo-beneteau.svg)
 
-Printing & Packaging Solutions retains initials pending identification of the Tunisian company's logo.
+- Manzini Communication — original PNG supplied by the portfolio owner.

@@ -44,7 +44,7 @@ J’ai assuré le suivi des applications de facturation et d’informatique déc
 **Spécialiste technique** (avr. — nov. 2009)
 J’ai analysé et documenté les défaillances matérielles et logicielles des serveurs Dell. Je suivais les demandes jusqu’à leur résolution, transmettais les cas complexes aux équipes de niveau supérieur et tenais les clients et partenaires informés de l’avancement.
 
-## Printing & Packaging Solutions · Tunisie
+## Manzini Communication · Tunisie
 2008 — 2009
 **Analyste des systèmes techniques** (mars 2008 — mars 2009)
 J’ai surveillé les serveurs et les applications avec SCOM et Nagios. En cas d’incident de production, je diagnostiquais les anomalies et travaillais au rétablissement du service dans les délais convenus. Je transmettais les incidents majeurs au support de niveau 2 et tenais à jour la documentation des systèmes.

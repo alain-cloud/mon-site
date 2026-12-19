@@ -44,7 +44,7 @@ I monitored billing and business intelligence applications in a 24/7 environment
 **Technical Specialist** (Apr — Nov 2009)
 I investigated and documented hardware and software faults affecting Dell servers. I tracked support cases through resolution, escalated complex issues to senior specialists and kept customers and partners informed of progress.
 
-## Printing & Packaging Solutions · Tunisia
+## Manzini Communication · Tunisia
 2008 — 2009
 **Technical Systems Analyst** (Mar 2008 — Mar 2009)
 I monitored servers and applications with SCOM and Nagios. When production incidents occurred, I diagnosed faults and worked to restore service within agreed time frames. I escalated major incidents to second-line support and kept system documentation up to date.

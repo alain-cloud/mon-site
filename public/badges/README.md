@@ -21,4 +21,4 @@ Issuer artwork and trademarks belong to their respective owners. The two CC-VAD 
 
 - [AI Transformation Leader](https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader/) · [image](https://learn.microsoft.com/en-us/media/learn/certification/badges/ai-transformation-leader.svg)
 - Microsoft Learn uses the existing Expert and Associate artwork for DevOps Engineer and Azure AI Apps and Agents Developer respectively.
-- Claude Certified Architect - Associate uses the Anthropic mark pending confirmation of the badge.
+- [Claude Certified Architect – Foundations (CCAR-F)](https://www.credly.com/org/anthropic/badge/claude-certified-architect-foundations) · [image](https://images.credly.com/images/f2040db3-3904-4240-8966-e87b1510bea0/blob)

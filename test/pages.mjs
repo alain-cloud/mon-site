@@ -44,10 +44,10 @@ for (const lang of langs) test(lang + ' — static page, links, CV and profile s
   assert.ok(compareJob(profile,'Terraform Azure SQL')[0].includes('Azure'))
   assert.ok(page.includes('class="pillars"'))
   assert.ok(page.includes('class="gallery"'))
-  assert.equal((page.match(/class="credential"/g) || []).length,19)
+  assert.equal((page.match(/class="credential"/g) || []).length,20)
   assert.ok(!page.includes('You, Me and Microsoft'))
-  for (const cert of ['DevOps Engineer Expert','AI Transformation Leader','Azure AI Apps and Agents Developer Associate','Claude Certified Architect - Associate','Claude Certified Architect - Professional']) assert.ok(profile.certs.some(name=>name.includes(cert)))
-  assert.equal((page.match(/class="brand-logo employer-brand-logo [^"]*"[^>]*><img/g)||[]).length,9)
+  for (const cert of ['DevOps Engineer Expert','AI Transformation Leader','Azure AI Apps and Agents Developer Associate','Claude Certified Architect – Foundations (CCAR-F)','Claude Certified Architect - Professional']) assert.ok(profile.certs.some(name=>name.includes(cert)))
+  assert.equal((page.match(/class="brand-logo employer-brand-logo [^"]*"[^>]*><img/g)||[]).length,10)
   for (const [,file] of page.matchAll(/src="(\/badges\/[^"]+)"/g)) assert.ok((await readFile("dist"+file)).length>100)
   for(let n=1;n<=(['fr','en'].includes(lang)?8:7);n++){
     const png = await readFile('dist/previews/'+lang+'-'+n+'.png')

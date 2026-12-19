@@ -7,7 +7,7 @@ const employerBrands = [
   { match: 'Sopra HR Software', slug: 'sopra', initials: 'S' },
   { match: 'Orange Business Services', slug: 'orange-business', initials: 'O' },
   { match: 'Dell Technologies', slug: 'dell-technologies', initials: 'D' },
-  { match: 'Printing & Packaging Solutions', initials: 'P&P' },
+  { match: 'Manzini Communication', slug: 'manzini', extension: 'png', initials: 'MC' },
   { match: 'Groupe Beneteau', slug: 'beneteau', initials: 'B' },
 ]
 
