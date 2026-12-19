@@ -19,7 +19,7 @@ In 2016, I audited Active Directory and planned the consolidation of multiple do
 **Advisory Information Technology Architect** (Sep 2020 — Oct 2021); **Technical Team Lead** (Jan 2019 — Aug 2020); **Virtualization Specialist, Citrix / VMware / Azure / AWS** (Jan 2017 — Jan 2019)
 I moved from virtualization into team leadership and then architecture consulting. For an aerospace manufacturer, I assessed and migrated virtual desktops to Citrix Cloud and Azure. For a multi-site agrifood organization, I designed Azure backups and prepared recovery plans for applications and infrastructure.
 
-## Lumenpulse
+## Lumenpulse · Montréal
 2016 — 2017
 **Consultant, Solutions Integrator (MDT / O365)** (Jun 2016 — Jan 2017)
 Based in Montréal, I led an Office 365 migration across multiple sites. I used SCCM and MDT to automate Windows application installations in test and production environments. I also resolved incidents involving Active Directory, cloud identity and virtualization.
