@@ -17,3 +17,9 @@ Employer wordmarks
 - [Groupe Beneteau](https://www.beneteau-group.com/wp-content/themes/super/layoutImg/logo-beneteau.svg)
 
 - Manzini Communication — original PNG supplied by the portfolio owner.
+
+Education
+- [Centre de services scolaire des Samares](https://commons.wikimedia.org/wiki/File:Logo_Centre_de_services_scolaire_des_Samares.svg)
+- [Université Tunis Carthage](https://www.utctunisie.com/wp-content/uploads/2020/03/cropped-Meilleure-Universite-privee-Tunis-Carthage-Tunisie-Logo-192x192.png)
+- [Collège de Maisonneuve](https://www.cmaisonneuve.qc.ca/wp-content/themes/cmaisonneuve/img/template/logo_college_maisonneuve@2x.png)
+- [McGill University](https://commons.wikimedia.org/wiki/File:Mcgill_univ_ca_logo.png)

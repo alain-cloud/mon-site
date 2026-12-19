@@ -44,9 +44,15 @@ for (const lang of langs) test(lang + ' — static page, links, CV and profile s
   assert.ok(compareJob(profile,'Terraform Azure SQL')[0].includes('Azure'))
   assert.ok(page.includes('class="pillars"'))
   assert.ok(page.includes('class="gallery"'))
+  assert.equal(page.match(/class="education-meta"/g)?.length, 4)
+  for (const logo of ['samares.svg','utc.png','maisonneuve.png','mcgill.png']) {
+    assert.ok(page.includes('src="/logos/'+logo+'"'))
+    assert.ok((await readFile('dist/logos/'+logo)).length > 100)
+  }
   assert.equal((page.match(/class="credential"/g) || []).length,20)
   assert.ok(!page.includes('You, Me and Microsoft'))
-  for (const cert of ['DevOps Engineer Expert','AI Transformation Leader','Azure AI Apps and Agents Developer Associate','Claude Certified Architect – Foundations (CCAR-F)','Claude Certified Architect - Professional']) assert.ok(profile.certs.some(name=>name.includes(cert)))
+  for (const cert of ['DevOps Engineer Expert','AI Transformation Leader','Azure AI Apps and Agents Developer Associate','Claude Certified Architect – Foundations (CCAR-F)','Claude Certified Architect – Professional (CCAR-P)']) assert.ok(profile.certs.some(name=>name.includes(cert)))
+  assert.ok(page.includes('href="https://claude-certified-architect.com/"'))
   assert.equal((page.match(/class="brand-logo employer-brand-logo [^"]*"[^>]*><img/g)||[]).length,10)
   for (const [,file] of page.matchAll(/src="(\/badges\/[^"]+)"/g)) assert.ok((await readFile("dist"+file)).length>100)
   for(let n=1;n<=(['fr','en'].includes(lang)?8:7);n++){

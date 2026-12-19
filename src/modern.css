@@ -117,3 +117,11 @@ body:has(dialog[open]) {overflow:hidden}
 .gallery .cert-brand-logo img {width:62px;height:62px;object-fit:contain}
 .credential span {color:var(--electric)}
 .credential:hover bdi,.credential:focus-visible bdi {text-decoration:underline;text-underline-offset:3px}
+
+.education ul {list-style:none;padding:0;margin:0}
+.education li {color:var(--copy);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.education li + li {border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.education-meta {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.education-meta img {box-sizing:border-box;object-fit:contain;background:white;padding:5px;border-radius:8px}
+.education-meta bdi {font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.education strong {display:block;color:var(--ink);font-size:15px;line-height:1.4;margin-bottom:4px}

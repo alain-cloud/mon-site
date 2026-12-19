@@ -8,7 +8,7 @@ languagesLabel: اللغات
 recognitionLabel: التقدير
 ---
 ## Certifications
-- Claude Certified Architect - Professional · Anthropic
+- Claude Certified Architect – Professional (CCAR-P) · Anthropic
 - Claude Certified Architect – Foundations (CCAR-F) · Anthropic
 - Microsoft Certified: DevOps Engineer Expert · Microsoft
 - Microsoft Certified: AI Transformation Leader · Microsoft

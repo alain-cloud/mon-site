@@ -1,3 +1,4 @@
+import { Education } from './Education.jsx'
 import Cloud from './Cloud.jsx'
 import { useEffect, useState } from 'react'
 import './App.css'
@@ -196,7 +197,7 @@ export default function App({ language, t }) {
 
       <section className="credentials-section section-wrap" id="credentials">
         <div className="section-heading"><p className="eyebrow">{t.credentialsEyebrow}</p><h2>{t.credentialsTitle}</h2><p className="section-intro">{t.credentialsIntro}</p></div>
-        <div className="credentials-grid"><Gallery t={t} l={l}/><div className="detail-cards"><article><p className="eyebrow">{t.education}</p><p className="detail-copy">{t.educationText.split('\n').map((line) => <span key={line}>{line}</span>)}</p></article><article><p className="eyebrow">{t.languages}</p><p className="detail-copy">{t.languageText.split('\n').map((line) => <span key={line}>{line}</span>)}</p></article><article><p className="eyebrow">{t.recognition}</p><p className="detail-copy">{t.recognitionText}</p></article></div></div>
+        <div className="credentials-grid"><Gallery t={t} l={l}/><div className="detail-cards"><Education title={t.education} text={t.educationText} /><article><p className="eyebrow">{t.languages}</p><p className="detail-copy">{t.languageText.split('\n').map((line) => <span key={line}>{line}</span>)}</p></article><article><p className="eyebrow">{t.recognition}</p><p className="detail-copy">{t.recognitionText}</p></article></div></div>
       </section>
 
       <section className="closing-section section-wrap" id="contact">
