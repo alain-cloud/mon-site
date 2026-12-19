@@ -1,3 +1,4 @@
+import cvPages from './cv-pages.json'
 import { badgeFor } from './badges.js'
 import { useEffect, useRef, useState } from 'react'
 import { BrandLogo } from './Experience.jsx'
@@ -32,7 +33,7 @@ export function Preview({language,t,cv}) {
   const dialog = useRef(null)
   const [page,setPage] = useState(0)
   const l = labels[language]
-  const count = {en:8,fr:8,ar:7}[language]
+  const count = cvPages[language]
   function go(n) {
     setPage(n)
     dialog.current.querySelector('.paper').scrollTop = 0

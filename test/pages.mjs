@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { compareJob, searchProfile } from '../src/search.js'
 
 const sitemap = await readFile('dist/sitemap.xml','utf8')
+const cvPages = JSON.parse(await readFile('src/cv-pages.json','utf8'))
 const langs = ['en','fr','ar']
 for (const lang of langs) test(lang + ' — static page, links, CV and profile search', async () => {
   const page = await readFile('dist/' + lang + '/index.html','utf8')
@@ -58,7 +59,7 @@ for (const lang of langs) test(lang + ' — static page, links, CV and profile s
   assert.ok(page.includes('href="https://claude-certified-architect.com/"'))
   assert.equal((page.match(/class="brand-logo employer-brand-logo [^"]*"[^>]*><img/g)||[]).length,10)
   for (const [,file] of page.matchAll(/src="(\/badges\/[^"]+)"/g)) assert.ok((await readFile("dist"+file)).length>100)
-  for(let n=1;n<=(['fr','en'].includes(lang)?8:7);n++){
+  for(let n=1;n<=cvPages[lang];n++){
     const png = await readFile('dist/previews/'+lang+'-'+n+'.png')
     assert.equal(png.toString('ascii',1,4),'PNG')
   }

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/render.jsx --outDir dist-ssr && node generate.mjs",
+    "build": "npm run build:pages && node check-cv.mjs",
+    "build:pages": "vite build && vite build --ssr src/render.jsx --outDir dist-ssr && node generate.mjs",
     "lint": "oxlint src vite.config.js",
     "test": "node --test test/*.test.mjs",
     "preview": "vite preview",

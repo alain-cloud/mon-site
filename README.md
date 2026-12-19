@@ -63,7 +63,8 @@ No repository-wide license file is currently declared. Local brand marks remain 
 
 ## CV previews and local interaction
 
-After replacing a CV, regenerate its previews with Poppler, for example
-`pdftoppm -scale-to 1600 -png public/cv/Alaeddine-Najjar-CV-FR.pdf public/previews/fr`.
-Check page counts in the preview component and page tests if pagination changes.
+Use the local CV export tool to refresh the three public CVs after editing the profile. It reads the localized profiles, exports complete PDFs, renders previews, and updates `src/cv-pages.json` and `cv-sync.json`. Run `npm run check` before publishing. The normal build verifies the fingerprints of the profile fields and all public documents. The intermediate `build:pages` step is for preparing the source data only.
+
+Keep the generator, Word files, and tailored versions outside the repository. Only the complete public PDFs and preview images belong in the site.
+
 The viewer loads only the current page. The assistant retains up to five questions in component memory. Job comparison matches a fixed vocabulary against the profile and does not evaluate candidate suitability. Only theme and language preferences use browser storage.
