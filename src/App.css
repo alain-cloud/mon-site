@@ -355,7 +355,7 @@ button { font: inherit; }
  .hero-copy {animation:rise-in .58s ease-out}
  .plane {animation:lift-plane 2s ease-in-out 2}
  .plane:nth-of-type(2){animation-delay:.17s}
- .plane:nth-of-type(3),path.plane {animation-delay:.34s}
+ .plane:nth-of-type(3),g.plane:nth-of-type(4) {animation-delay:.34s}
  .nodes {animation:signal 1.4s ease-in-out 3}
  .metrics article {animation:rise-in .55s .2s backwards}
  .metrics article:nth-child(2){animation-delay:.3s}

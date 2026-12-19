@@ -1,3 +1,4 @@
+import {routes} from './locales.js'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
@@ -5,6 +6,7 @@ import App from './App.jsx'
 const root = document.getElementById('root')
 const code = location.pathname.split('/')[1]
 const language = ['en','fr','es','ar'].includes(code) ? code : 'en'
+const hub = location.pathname.split('/')[2]===routes[language]
 if (location.pathname === '/') {
   try {
     const saved = localStorage.getItem('language')
@@ -14,8 +16,8 @@ if (location.pathname === '/') {
 if (import.meta.env.DEV) {
   document.documentElement.lang = language
   document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
-  import('./profile.js').then(({profile}) => createRoot(root).render(<App language={language} t={profile(language)} />))
+  import('./profile.js').then(({profile}) => createRoot(root).render(<App hub={hub} language={language} t={profile(language)} />))
 } else {
   const t = JSON.parse(document.getElementById('profile').textContent)
-  hydrateRoot(root, <App language={language} t={t} />)
+  hydrateRoot(root, <App hub={hub} language={language} t={t} />)
 }
