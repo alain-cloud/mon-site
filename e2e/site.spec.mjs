@@ -1,5 +1,11 @@
 import {test,expect} from '@playwright/test'
 import {routes} from '../src/locales.js'
+async function checkImage(image) {
+  await image.scrollIntoViewIfNeeded()
+  await expect.poll(()=>image.evaluate(img=>img.complete && img.naturalWidth>0 && img.naturalHeight>0)).toBe(true)
+  await image.evaluate(img=>img.decode())
+}
+
 for(const [lang,route] of Object.entries(routes)){
   for(const width of [1366,390])test(lang+' '+width,async({page})=>{
     const errors=[]
@@ -12,7 +18,7 @@ for(const [lang,route] of Object.entries(routes)){
     await expect(el('.reading a')).toHaveCount(3)
     await expect(el('.cert-item')).toHaveCount(20)
     await el('.preview').click()
-    await el('.paper img').evaluate(img=>img.decode())
+    await checkImage(el('.paper img'))
     await page.keyboard.press('Escape')
     await el('.interview').click()
     await page.keyboard.press('ArrowRight')
@@ -22,15 +28,13 @@ for(const [lang,route] of Object.entries(routes)){
     await expect(page).toHaveURL(new RegExp('/'+lang+'/'+route+'/$'))
     await el('.choices button').last().click()
     await expect(el('.places a')).toHaveCount(3)
-    await el('.earth img').scrollIntoViewIfNeeded()
-    await el('.earth img').evaluate(img=>img.decode())
+    await checkImage(el('.earth img'))
     await el('.match textarea').fill('Azure IAM FinOps Rust')
     await el('.match button').first().click()
     await expect(el('.proof').first()).toBeVisible()
     await expect(el('.match [role=status]')).toContainText('Rust')
     await expect(el('.match a[download]')).toHaveAttribute('href',/^data:text/)
-    await el('.contact-strip img').scrollIntoViewIfNeeded()
-    await el('.contact-strip img').evaluate(img=>img.decode())
+    await checkImage(el('.contact-strip img'))
     const issues=await page.evaluate(()=>[...document.querySelectorAll('.block,.block a,.block button,.quick a,.quick button,.hero h2,.contact-strip img,.matrix bdi')].filter(e=>{
       const r=e.getBoundingClientRect()
       return r.left< -1||r.right>innerWidth+1
