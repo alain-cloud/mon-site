@@ -34,7 +34,7 @@ jobs:
           path: reports/
       - if: github.event_name == 'schedule'
         run: node scripts/links.mjs --external
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
   deploy:
